@@ -58,7 +58,7 @@ export default function ConversationDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50/30">
+    <div className="w-full bg-gray-50/30">
       {/* Alert Banner */}
       {!acknowledged && (
         <Alert className="border-0 rounded-none bg-blue-50 border-b border-blue-100">

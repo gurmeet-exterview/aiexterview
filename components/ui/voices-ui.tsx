@@ -5,6 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import Sidebar from './CollSide';
+import { AudioLines, LoaderCircle } from "lucide-react";
+
 import {
     Menu,
     Search,
@@ -26,14 +29,15 @@ const VoiceManagement = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
-        <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="w-full mx-auto px-6 py-8">
             {/* Top Navigation */}
             <nav className="px-6 py-4">
                 <div className="flex items-center justify-between">
                     {/* Left side navigation */}
                     <div className="flex items-center space-x-8">
-                        <div className="flex items-center space-x-2 text-gray-700">
-                            <Menu className="h-4 w-4" />
+                        <div className="flex items-center space-x-1 text-gray-700">
+                            {/* <Menu className="h-4 w-4" /> */}
+                            <AudioLines className="h-4 w-8 text-gray-700" />
                             <span className="text-sm font-medium">Explore</span>
                         </div>
                         <div className="text-sm font-medium text-gray-900 border-blue-600 ">
@@ -51,8 +55,9 @@ const VoiceManagement = () => {
                     {/* Right side */}
                     <div className="flex items-center space-x-6">
                         <div className="flex items-center space-x-2 text-sm text-gray-600">
-                            <div className="h-2 w-2 rounded-full border border-gray-300"></div>
-                            <span>0 / 3 slots used</span>
+                            {/* <div className="h-2 w-2 rounded-full border border-gray-300"></div> */}
+                             <LoaderCircle className='w-5' />
+                            <span>1 / 3 slots used</span>
                         </div>
                         <Button variant="ghost" size="sm" className="text-gray-700 border border-gray-400 rounded-lg">
                             <MessageSquare className="h-4 w-4 mr-2" />
@@ -243,3 +248,4 @@ const VoiceManagement = () => {
 };
 
 export default VoiceManagement;
+

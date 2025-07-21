@@ -25,7 +25,7 @@ const SettingComponent = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex flex-col mb-6 bg-gray-100 font-inter">
+    <div className="flex flex-col mb-6 bg-white font-inter">
 
 
       <div className="flex flex-1">
