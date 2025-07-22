@@ -223,7 +223,9 @@
 
 // src/components/Sidebar.tsx
 "use client";
-import React, { useState, useEffect } from "react";
+
+import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   Home,
   LayoutGrid,
@@ -231,10 +233,11 @@ import {
   Eye,
   Settings,
   PanelLeft,
-  PanelRight,
+  Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
 
 interface NavItemProps {
   icon: React.ElementType;
@@ -259,124 +262,128 @@ const NavItem: React.FC<NavItemProps> = ({
         "text-gray-600 hover:bg-gray-50",
         "font-normal",
         isActive && "bg-gray-100 text-gray-900 font-semibold",
-        isCollapsed ? "w-full justify-center p-2" : "px-4 py-2"
+        isCollapsed
+          ? "justify-center w-12 h-12 flex items-center"
+          : "px-4 py-2"
       )}
+      title={isCollapsed ? label : undefined}
     >
-      <Icon className={cn("h-5 w-5", isCollapsed ? "" : "mr-3")} />
+      <Icon className={cn("h-6 w-6", isCollapsed ? "" : "mr-3")} />
       {!isCollapsed && <span className="whitespace-nowrap">{label}</span>}
     </a>
   </li>
 );
 
 const Sidebar: React.FC = () => {
-  const [isCollapsed, setIsCollapsed] = useState(true);
-  const [hoveringBrand, setHoveringBrand] = useState(false);
-  const [currentPath, setCurrentPath] = useState("");
+  const pathname = usePathname();
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setCurrentPath(window.location.pathname);
-    }
-  }, []);
+  const toggleSidebar = () => {
+    setIsCollapsed((prev) => !prev);
+  };
 
   return (
     <aside
       className={cn(
-        "h-screen p-5 flex flex-col transition-all duration-300 ease-in-out bg-white border-r border-blue-100",
-        isCollapsed ? "w-20" : "w-64"
+        "h-screen p-3 flex flex-col transition-all duration-300 ease-in-out bg-white border-r border-gray-200 select-none",
+        isCollapsed ? "w-16" : "w-64"
       )}
     >
-      {/* Brand / toggle area */}
-      <div
-        className={cn(
-          "flex items-center justify-between pb-5 border-b border-gray-200 mb-5",
-          isCollapsed ? "justify-start" : "justify-between"
-        )}
-        onMouseEnter={() => isCollapsed && setHoveringBrand(true)}
-        onMouseLeave={() => isCollapsed && setHoveringBrand(false)}
-      >
-        <div className="flex items-center space-x-2 cursor-default select-none">
-          {/* Always show "II" */}
-          <span className="text-xl font-bold text-gray-800">II</span>
-
-          {/* Show PanelLeft icon only on hover when collapsed */}
-          {isCollapsed && hoveringBrand && (
-            <button
-              aria-label="Expand sidebar"
-              onClick={() => setIsCollapsed(false)}
-              className="text-gray-600 p-0 focus:outline-none"
-            >
-              <PanelLeft className="h-5 w-5" />
-            </button>
-          )}
-        </div>
-
-        {/* When expanded show full brand and collapse button */}
-        {!isCollapsed && (
+      {/* Brand Area */}
+      <div className="flex items-center mb-6 relative">
+        {isCollapsed ? (
+          <div className="flex items-center justify-center w-full">
+            <PanelLeft
+              className="h-6 w-6 text-gray-800 cursor-pointer"
+              onClick={toggleSidebar}
+              role="button"
+              tabIndex={0}
+              aria-label="Toggle sidebar"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") toggleSidebar();
+              }}
+            />
+          </div>
+        ) : (
           <>
-            <span className="text-xl font-bold text-gray-800 select-none">
+            <span className="text-xl font-bold text-gray-800 flex-grow">
               IIElevenLabs
             </span>
-            <button
-              aria-label="Collapse sidebar"
-              onClick={() => setIsCollapsed(true)}
-              className="text-gray-600 p-0 focus:outline-none"
-            >
-              <PanelLeft className="h-5 w-5" />
-            </button>
+            <PanelLeft
+              className="h-6 w-6 text-gray-800 cursor-pointer rotate-180"
+              onClick={toggleSidebar}
+              role="button"
+              tabIndex={0}
+              aria-label="Toggle sidebar"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") toggleSidebar();
+              }}
+            />
           </>
         )}
       </div>
 
-      {/* Nav items only visible when expanded */}
-      {!isCollapsed && (
-        <nav className="space-y-1 flex-grow">
-          <ul className="list-none p-0 m-0">
-            <NavItem
-              icon={Home}
-              label="Dashboard"
-              href="/conversation/ui"
-              isActive={currentPath === "/conversation/ui"}
-              isCollapsed={false}
-            />
-            <NavItem
-              icon={LayoutGrid}
-              label="Voice Lab"
-              href="/voices/ui"
-              isActive={currentPath === "/voices/ui"}
-              isCollapsed={false}
-            />
-            <NavItem
-              icon={History}
-              label="History"
-              href="/history"
-              isActive={currentPath === "/history"}
-              isCollapsed={false}
-            />
-          </ul>
+      {/* Navigation */}
+      <nav className="flex flex-col space-y-2 flex-grow">
+        <ul
+          className={cn(
+            "list-none p-0 m-0 flex flex-col",
+            isCollapsed ? "items-center space-y-2" : "space-y-2"
+          )}
+        >
+          <NavItem
+            icon={Home}
+            label="Home"
+            href=""
+            isActive={pathname === ""}
+            isCollapsed={isCollapsed}
+          />
+          <NavItem
+            icon={LayoutGrid}
+            label="Voice Lab"
+            href="/voices/ui"
+            isActive={pathname === "/voices/ui"}
+            isCollapsed={isCollapsed}
+          />
+          <NavItem
+            icon={History}
+            label="History"
+            href="/history"
+            isActive={pathname === "/history"}
+            isCollapsed={isCollapsed}
+          />
+          <NavItem
+            icon={Eye}
+            label="Conversational AI"
+            href="/conversation/ui"
+            isActive={pathname === "/conversation/ui"}
+            isCollapsed={isCollapsed}
+          />
+          <NavItem
+            icon={Settings}
+            label="Settings"
+            href="/conversation/setting"
+            isActive={pathname === "/conversation/setting"}
+            isCollapsed={isCollapsed}
+          />
+        </ul>
+      </nav>
 
-          <div className="text-xs uppercase text-gray-500 mt-5 mb-2 pl-2 tracking-wide">
-            Conversational
-          </div>
+      {/* Upgrade Button */}
+      <div className={cn("mt-4", isCollapsed ? "flex justify-center" : "px-3")}>
+        <Link
+          href="/subscription/ui"
+          className={cn(
+            "flex items-center w-full rounded-full border text-sm font-medium transition-colors",
+            "hover:bg-muted hover:text-accent-foreground text-foreground border-muted bg-background",
+            isCollapsed ? "justify-center h-10 w-10" : "px-4 py-2"
+          )}
+        >
+          <Zap className={cn("h-5 w-5", !isCollapsed && "mr-2")} />
+          {!isCollapsed && <span>Upgrade</span>}
+        </Link>
 
-          <ul className="list-none p-0 m-0">
-            <NavItem
-              icon={Eye}
-              label="Conversational AI"
-              href="/conversational-ai"
-              isActive={currentPath === "/conversational-ai"}
-              isCollapsed={false}
-            />
-            <NavItem
-              icon={Settings}
-              label="Settings"
-              href="/conversation/setting"
-              isActive={currentPath === "/conversation/setting"}
-              isCollapsed={false}
-            />
-          </ul>
-        </nav>
-      )}
+      </div>
     </aside>
   );
 };
