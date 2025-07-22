@@ -17,7 +17,7 @@ import {
     Plus,
     ChevronDown,
     Clock,
-    MessageSquare,
+    MessageCircle,
     X,
     Wand2,
     Copy as CopyIcon,
@@ -59,8 +59,8 @@ const VoiceManagement = () => {
                              <LoaderCircle className='w-5' />
                             <span>1 / 3 slots used</span>
                         </div>
-                        <Button variant="ghost" size="sm" className="text-gray-700 border border-gray-400 rounded-lg">
-                            <MessageSquare className="h-4 w-4 mr-2" />
+                        <Button variant="ghost" size="sm" className="text-gray-800 border border-gray-400 rounded-xl">
+                            <MessageCircle className="h-1 w-1 mr-1 " />
                             Feedback
                         </Button>
                     </div>
@@ -105,7 +105,7 @@ const VoiceManagement = () => {
 
             {/* Main Content */}
             <main className="px-6 py-8">
-                <h1 className="text-2xl font-bold text-gray-900 mb-12">My Voices</h1>
+                <h1 className="text-2xl font-bold text-gray-900 mb-12 cu hover:bg-gray-50">My Voices</h1>
 
                 {/* Empty State */}
                 <div className="flex flex-col items-center justify-center py-20">
