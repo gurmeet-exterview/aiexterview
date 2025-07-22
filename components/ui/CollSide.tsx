@@ -223,20 +223,19 @@
 
 // src/components/Sidebar.tsx
 "use client";
-import React, { useState, useEffect } from 'react'; // Import useEffect for client-side logic
+import React, { useState, useEffect } from "react";
 import {
   Home,
   LayoutGrid,
   History,
   Eye,
   Settings,
-  ChevronLeft, // Icon for collapsing
-  ChevronRight, // Icon for expanding
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+  PanelLeft,
+  PanelRight,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
-// --- NavItem Component ---
 interface NavItemProps {
   icon: React.ElementType;
   label: string;
@@ -245,146 +244,139 @@ interface NavItemProps {
   isCollapsed: boolean;
 }
 
-const NavItem: React.FC<NavItemProps> = ({ icon: Icon, label, href, isActive, isCollapsed }) => {
-  return (
-    <li>
-      <a
-        href={href}
-        className={cn(
-          'flex items-center rounded-lg text-sm transition-all duration-200',
-          'text-gray-600 hover:bg-gray-50 ', // Default text color and hover background
-          'font-normal', // Default font weight for non-active items
+const NavItem: React.FC<NavItemProps> = ({
+  icon: Icon,
+  label,
+  href,
+  isActive,
+  isCollapsed,
+}) => (
+  <li>
+    <a
+      href={href}
+      className={cn(
+        "flex items-center rounded-lg text-sm transition-all duration-200",
+        "text-gray-600 hover:bg-gray-50",
+        "font-normal",
+        isActive && "bg-gray-100 text-gray-900 font-semibold",
+        isCollapsed ? "w-full justify-center p-2" : "px-4 py-2"
+      )}
+    >
+      <Icon className={cn("h-5 w-5", isCollapsed ? "" : "mr-3")} />
+      {!isCollapsed && <span className="whitespace-nowrap">{label}</span>}
+    </a>
+  </li>
+);
 
-          // Active state styling based on screenshot
-          isActive && 'bg-gray-100 text-gray-900 font-semibold',
-
-          // Padding adjustment for open vs. collapsed states
-          isCollapsed
-            ? 'w-full justify-center p-2'
-            : 'px-4 py-2'
-        )}
-      >
-        <Icon className={cn('h-5 w-5', isCollapsed ? '' : 'mr-3')} />
-        {!isCollapsed && (
-          <span className="whitespace-nowrap overflow-hidden">
-            {label}
-          </span>
-        )}
-      </a>
-    </li>
-  );
-};
-
-// --- Sidebar Component ---
 const Sidebar: React.FC = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  // State to store the current path dynamically
-  const [currentPath, setCurrentPath] = useState<string>(''); // Initialize with empty string
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  const [hoveringBrand, setHoveringBrand] = useState(false);
+  const [currentPath, setCurrentPath] = useState("");
 
-  // Use useEffect to get the current path from window.location.pathname
-  // This runs only on the client side after the component mounts
   useEffect(() => {
-    // Check if window is defined to ensure this runs only in the browser
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       setCurrentPath(window.location.pathname);
     }
-  }, []); // Empty dependency array means this runs once after initial render
-
-  const toggleSidebar = () => {
-    setIsCollapsed(!isCollapsed);
-  };
+  }, []);
 
   return (
     <aside
       className={cn(
-        'h-screen p-5  flex flex-col transition-all duration-300 ease-in-out',
-        'bg-white border-r border-blue-100 ',
-        isCollapsed ? 'w-20' : 'w-64'
+        "h-screen p-5 flex flex-col transition-all duration-300 ease-in-out bg-white border-r border-blue-100",
+        isCollapsed ? "w-20" : "w-64"
       )}
     >
-      {/* Sidebar Header Section */}
-      <div className="flex justify-between items-center pb-5 border-b border-gray-200 mb-5">
-        {!isCollapsed && (
-          <span className="text-xl font-bold text-gray-800">ElevenLabs</span>
+      {/* Brand / toggle area */}
+      <div
+        className={cn(
+          "flex items-center justify-between pb-5 border-b border-gray-200 mb-5",
+          isCollapsed ? "justify-start" : "justify-between"
         )}
+        onMouseEnter={() => isCollapsed && setHoveringBrand(true)}
+        onMouseLeave={() => isCollapsed && setHoveringBrand(false)}
+      >
+        <div className="flex items-center space-x-2 cursor-default select-none">
+          {/* Always show "II" */}
+          <span className="text-xl font-bold text-gray-800">II</span>
 
-        <Button
-          variant="outline"
-          size="icon"
-          className={cn(
-            'h-6 w-6',
-            'border-gray-300',
-            'rounded',
-            'shadow-sm',
-            'text-gray-600',
-            'p-0',
-            isCollapsed ? 'mx-auto' : ''
+          {/* Show PanelLeft icon only on hover when collapsed */}
+          {isCollapsed && hoveringBrand && (
+            <button
+              aria-label="Expand sidebar"
+              onClick={() => setIsCollapsed(false)}
+              className="text-gray-600 p-0 focus:outline-none"
+            >
+              <PanelLeft className="h-5 w-5" />
+            </button>
           )}
-          onClick={toggleSidebar}
-          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        >
-          {isCollapsed ? (
-            <ChevronRight className="h-4 w-4" />
-          ) : (
-            <ChevronLeft className="h-4 w-4" />
-          )}
-        </Button>
+        </div>
+
+        {/* When expanded show full brand and collapse button */}
+        {!isCollapsed && (
+          <>
+            <span className="text-xl font-bold text-gray-800 select-none">
+              IIElevenLabs
+            </span>
+            <button
+              aria-label="Collapse sidebar"
+              onClick={() => setIsCollapsed(true)}
+              className="text-gray-600 p-0 focus:outline-none"
+            >
+              <PanelLeft className="h-5 w-5" />
+            </button>
+          </>
+        )}
       </div>
 
-      {/* Navigation Section */}
-      <nav className="space-y-1 flex-grow">
-        <ul className="list-none p-0 m-0">
-          {/* Dashboard */}
-          <NavItem
-            icon={Home}
-            label="Dashboard"
-            href="/conversation/ui"
-            isActive={currentPath === '/conversation/ui'} // Now compares with dynamic path
-            isCollapsed={isCollapsed}
-          />
-          {/* Voice Lab */}
-          <NavItem
-            icon={LayoutGrid}
-            label="Voice Lab"
-            href="/voices/ui"
-            isActive={currentPath === '/voices/ui'} // Now compares with dynamic path
-            isCollapsed={isCollapsed}
-          />
-          {/* History */}
-          <NavItem
-            icon={History}
-            label="History"
-            href="/history"
-            isActive={currentPath === '/history'} // Now compares with dynamic path
-            isCollapsed={isCollapsed}
-          />
-        </ul>
+      {/* Nav items only visible when expanded */}
+      {!isCollapsed && (
+        <nav className="space-y-1 flex-grow">
+          <ul className="list-none p-0 m-0">
+            <NavItem
+              icon={Home}
+              label="Dashboard"
+              href="/conversation/ui"
+              isActive={currentPath === "/conversation/ui"}
+              isCollapsed={false}
+            />
+            <NavItem
+              icon={LayoutGrid}
+              label="Voice Lab"
+              href="/voices/ui"
+              isActive={currentPath === "/voices/ui"}
+              isCollapsed={false}
+            />
+            <NavItem
+              icon={History}
+              label="History"
+              href="/history"
+              isActive={currentPath === "/history"}
+              isCollapsed={false}
+            />
+          </ul>
 
-        {/* "CONVERSATIONAL" Section Title */}
-        {!isCollapsed && (
           <div className="text-xs uppercase text-gray-500 mt-5 mb-2 pl-2 tracking-wide">
             Conversational
           </div>
-        )}
 
-        {/* Conversational Items */}
-        <ul className="list-none p-0 m-0">
-          <NavItem
-            icon={Eye}
-            label="Conversational AI"
-            href="/conversational-ai" // Using a more specific path now
-            isActive={currentPath === '/conversational-ai'}
-            isCollapsed={isCollapsed}
-          />
-          <NavItem
-            icon={Settings}
-            label="Settings"
-            href="/conversation/setting"
-            isActive={currentPath === '/conversation/setting'}
-            isCollapsed={isCollapsed}
-          />
-        </ul>
-      </nav>
+          <ul className="list-none p-0 m-0">
+            <NavItem
+              icon={Eye}
+              label="Conversational AI"
+              href="/conversational-ai"
+              isActive={currentPath === "/conversational-ai"}
+              isCollapsed={false}
+            />
+            <NavItem
+              icon={Settings}
+              label="Settings"
+              href="/conversation/setting"
+              isActive={currentPath === "/conversation/setting"}
+              isCollapsed={false}
+            />
+          </ul>
+        </nav>
+      )}
     </aside>
   );
 };
