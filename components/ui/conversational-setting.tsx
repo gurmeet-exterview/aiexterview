@@ -6,6 +6,7 @@ import { CircleCheckBig, Info } from 'lucide-react';
 import React, { useState } from 'react';
 
 
+
 // Main App Component
 const Setting = () => { // Renamed 'setting' to 'Setting' for conventional React component naming
   const [isSidebarOpen, setIsSidebarOpen] = useState(false); // State for sidebar visibility
