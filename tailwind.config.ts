@@ -221,6 +221,7 @@ export default {
 					"Arial",
 					"sans-serif",
 				],
+				'waldenburg-ht': ['"Waldenburg HT"', 'sans-serif'],
 				mono: ["Source Code Pro", "Menlo", "monospace"],
 				inter: ['Inter', 'sans-serif'],
 			},

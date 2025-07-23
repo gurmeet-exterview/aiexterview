@@ -1,10 +1,14 @@
+import { Star, StarIcon } from 'lucide-react';
 import React from 'react';
 function Subscriptiondata() {
+
+
     return (
+
         <div className="w-full text-start hidden md:flex flex-nowrap" id="plans">
             <div className="relative z-1 w-[220px] lg:w-[280px] shrink-0 py-1">
                 <div className="h-44 mb-16 mt-1 grow flex justify-start items-start"></div>
-                <div>
+                <div className='ml-3'>
                     <div>
                         <p className="text-foreground font-medium text-base flex h-12 md:h-24 lg:h-20 items-end md:pb-3 md:pt-3 w-[200%] mr-[100%] md:w-auto md:mr-auto">Credits</p>
                         <div className="divide-y border-b">
@@ -1113,17 +1117,22 @@ function Subscriptiondata() {
                     </div>
                     <div className="p-1 rounded-[24px] bg-gray-100">
                         <div className="h-10 hstack justify-center">
-                            {/* <p className="text-xs text-foreground font-medium relative whitespace-nowrap overflow-hidden hstack items-center gap-1.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-star w-3.5 h-3.5 translate-y-[-1px] fill-gray-alpha-950">
-                            <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
-                        </svg> Most Popular
-                        <div className="absolute top-0 left-0 h-full w-full text-gray-200 hstack items-center gap-1.5" style={{mask-size: `300% 100%` mask-position: `2.71361% 0px` mask-image: `linear-gradient(90deg, transparent 33%, rgb(0, 0, 0), transparent 66%)`}}>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-star w-3.5 h-3.5 translate-y-[-1px] text-gray-600 fill-gray-600">
-                                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
-                            </svg> Most Popular</div>
-                    </p> */}
-                        </div>
-                        <div className="basis-full pt-6 rounded-[20px] bg-background border-gray-alpha-300 shadow">
+                                <p className="text-xs text-foreground font-medium relative whitespace-nowrap overflow-hidden hstack items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-star w-3.5 h-3.5 translate-y-[-1px] fill-gray-alpha-950">
+                                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                                    </svg>
+                                    {/* <StarIcon className="w-3.5 h-3.5 translate-y-[-1px] text-gray-600 fill-gray-600" /> */}
+                                    Most Popular
+                                    <div className="absolute top-0 left-0 h-full w-full text-gray-200 hstack items-center gap-1.5" style={{maskSize: `300% 100%`, maskPosition: `100% 0px`, maskImage: `linear-gradient(90deg, transparent 33%, rgb(0, 0, 0), transparent 66%)`}}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-star w-3.5 h-3.5 translate-y-[-1px] text-gray-600 fill-gray-600">
+                                            <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                                        </svg>
+                                        Most Popular
+                                    </div>
+                                </p>
+                            </div>
+                        <div className="basis-full pt-6 rounded-[20px] bg-white border-gray-alpha-300 shadow">
+                            
                             <div className="h-44 w-[280px] grow">
                                 <div className="sticky top-0 p-5 py-0 stack gap-3">
                                     <div className="stack gap-1 md:gap-3">
@@ -1146,7 +1155,7 @@ function Subscriptiondata() {
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-foreground text-background shadow-none hover:bg-gray-alpha-800 radix-state-open:bg-gray-alpha-700 active:bg-gray-alpha-700 disabled:bg-gray-alpha-400 disabled:text-gray-100 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-black text-white shadow-none hover:bg-gray-alpha-800 radix-state-open:bg-gray-alpha-700 active:bg-gray-alpha-700 disabled:bg-gray-alpha-400 disabled:text-gray-100 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
                                     </div>
                                 </div>
                             </div>

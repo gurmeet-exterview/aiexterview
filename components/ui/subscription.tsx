@@ -1,66 +1,127 @@
-'use client';
-import Subheader from '@/components/subscription/subheader';
-import Subscriptiondata from '@/components/subscription/subscriptiondata';
-import { CircleCheckBig, Info } from 'lucide-react';
-import React, { useState } from 'react';
+// components/ui/subscription.tsx
+"use client";
 
+import { JSX } from 'react';
+import Faq from "@/components/subscription/faq";
+import Subheader from "@/components/subscription/subheader";
+import Subscriptiondata from "@/components/subscription/subscriptiondata";
+import { BookText, MessageCircle, Settings } from "lucide-react";
 
-// Main App Component
-const Sub = () => {
+interface SubProps {
+    isCollapsed: boolean; // Required for header positioning
+}
+
+export default function Sub({ isCollapsed }: SubProps): JSX.Element {
+    const showHeaderWithExtraMargin = false; // Currently hardcoded to false
+
+    // Calculate dynamic styles for the fixed header
+    const sidebarCollapsedWidth = '64px'; // Tailwind w-16 is 64px
+    const sidebarExpandedWidth = '256px'; // Tailwind w-64 is 256px
+
+    const headerLeft = isCollapsed ? sidebarCollapsedWidth : sidebarExpandedWidth;
+    const headerWidth = isCollapsed ? `calc(100% - ${sidebarCollapsedWidth})` : `calc(100% - ${sidebarExpandedWidth})`;
+    const headerMarginTopClass = showHeaderWithExtraMargin ? "mt-10" : "mt-0";
+
+    // Define headerHeight accurately.
+    // IMPORTANT: If '--eleven-header-height' is truly defined via CSS (e.g., in global.css or a root style),
+    // and its value is, say, 64px, then this 'headerHeight' constant should reflect that for JS calculations.
+    // If it's something else, adjust this value.
+    const headerHeight = 64; // **Assumed value for '--eleven-header-height' in pixels**
+    const extraMarginHeight = 40; // 2.5rem = 40px
+
+    // This is the crucial part: Calculate the top padding needed for the main content
+    const calculatedPaddingTop = showHeaderWithExtraMargin
+        ? `${headerHeight + extraMarginHeight}px`
+        : `${headerHeight}px`; // This should be 64px if headerHeight is 64
 
     return (
         <>
-        <div className='stack box-border pt-[calc(var(--eleven-header-height)+var(--eleven-banner-height))] min-h-[var(--h-screen-dvh)] pb-[calc(var(--eleven-player-height)+var(--eleven-footer-height))]'>
-            <main className="relative flex-[1_1_0]">
-                <header className="bg-white shadow-sm p-4 md:p-6 flex items-center justify-between">
-                <div className="flex items-center space-x-4">
-                    {/* ElevenLabs Logo/Text */}
-                   
-                    <h1 className="text-lg md:text-xl font-medium text-gray-800">Subscription</h1>
-                </div>
-                {/* Right-aligned header links */}
-                <nav className="hidden md:flex items-center space-x-6 text-gray-600 text-sm">
-                    <a href="#" className="hover:text-blue-600 flex items-center space-x-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-                        </svg>
-                        <span>Feedback</span>
-                    </a>
-                    <a href="#" className="hover:text-blue-600 flex items-center space-x-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span>Documentation</span>
-                    </a>
-                    <a href="#" className="hover:text-blue-600 flex items-center space-x-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                        </svg>
-                        <span>Talk to Us</span>
-                    </a>
-                    <a href="#" className="hover:text-blue-600 flex items-center space-x-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        <span>Manage subscription</span>
-                    </a>
-                </nav>
-            </header>
-                <div className="stack gap-16 p-5 z-1">
-                    <div className="mx-4 md:-mx-5 pl-4 pr-4 md:pl-5 md:pr-5">
-
-
-                        <Subheader />
-                        <Subscriptiondata />
+            <header
+                className={`fixed top-0 z-[10] border-b bg-background/90 backdrop-blur-[8px]
+                            transition-[left,width,margin-top] duration-300 ease-in-out p-5
+                            ${headerMarginTopClass}`}
+                style={{
+                    left: headerLeft,
+                    width: headerWidth,
+                    height: 'var(--eleven-header-height)' // Keep using CSS var here if it's consistently defined
+                }}
+            >
+                <div className="h-[var(--eleven-header-height)] w-full justify-between mx-auto hstack items-center border-b-0 max-w-[calc(105rem)] px-8">
+                    <div>
+                        <h3 data-testid="page-title" className="font-waldenburg-ht text-lg text-foreground font-semibold">
+                            Subscription
+                        </h3>
+                    </div>
+                    {/* <nav className="inline-flex text-subtle border border-subtle items-center justify-center rounded-[10px] bg-none h-9 p-1 border-none"></nav> */}
+                    <div className="flex-1"></div>
+                    <div className="hstack items-center max-h-full w-fit gap-3">
+                        <button
+                            type="button"
+                            aria-haspopup="dialog"
+                            aria-expanded="false"
+                            aria-controls="radix-:r3r:"
+                            data-state="closed"
+                            className="relative inline-flex items-center justify-center cursor-pointer hover:bg-gray-50 whitespace-nowrap font-medium
+                             transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-300 
+                            disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-8 px-2.5 rounded-lg text-xm" >
+                            <MessageCircle className="w-4 h-4 text-[inherit] opacity-100 -ml-[3px] mr-[5px]" />
+                            Feedback
+                        </button>
+                        <a
+                            target="_blank"
+                            className="relative inline-flex items-center justify-center hover:bg-gray-50 whitespace-nowrap font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-8 px-2.5 rounded-lg text-xm w-full"
+                            href="/docs/introduction"
+                        >
+                            <BookText className="w-4 h-4 text-[inherit] opacity-100 -ml-[3px] mr-[5px]" />
+                            Documentation
+                        </a>
+                        <div className="hstack items-center gap-3 ">
+                            <button className="inline-flex justify-center hover:bg-gray-50 cursor-pointer  whitespace-nowrap font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 px-2.5 rounded-lg text-xm group relative hstack items-center gap-1.5 h-8 ps-2 w-full">
+                                <div className="hstack">
+                                    <div className="rounded-full w-5 h-5 min-w-5 min-h-5 overflow-hidden bg-gray-solid-100 shrink-0">
+                                        <img
+                                            alt="Ask El"
+                                            loading="lazy"
+                                            width="20"
+                                            height="20"
+                                            decoding="async"
+                                            data-nimg="1"
+                                            src="/app_assets/image_assets/_next/image?url=%2Fapp_assets%2F_next%2Fstatic%2Fmedia%2Fel-orb.13ecf279.png&w=48&q=75"
+                                            style={{ color: 'transparent' }}
+                                        />
+                                    </div>
+                                    <div className="rounded-full w-5 h-5 min-w-5 min-h-5 overflow-hidden bg-gray-100 -ml-2 border-2 border-background shrink-0">
+                                        <img
+                                            alt="Gurmeet Singh"
+                                            loading="lazy"
+                                            width="20"
+                                            height="20"
+                                            decoding="async"
+                                            data-nimg="1"
+                                            src="https://via.placeholder.com/20"
+                                            style={{ color: 'transparent' }}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="mr-1">Talk to El</div>
+                            </button>
+                        </div>
+                        <button className="relative inline-flex items-center justify-center hover:bg-gray-50 cursor-pointer whitespace-nowrap font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-8 px-2.5 rounded-lg text-xm">
+                            <Settings className="w-4 h-4 text-[inherit] opacity-100 -ml-[3px] mr-[5px]" />
+                            Manage subscription
+                        </button>
                     </div>
                 </div>
+            </header>
+
+            <main
+                className="flex-1"
+                style={{ paddingTop: calculatedPaddingTop }} // This applies the correct padding
+            >
+                <Subheader />
+                <Subscriptiondata />
+                <Faq />
             </main>
-</div>
         </>
     );
-};
-
-
-
-export default Sub;
+}

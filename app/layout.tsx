@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${interSans.variable} antialiased rebrand-body flex flex-col min-h-100dvh relative bg-background text-foreground __variable_854f3f __variable_ac1131 chakra-ui-light`}
+        className={`${interSans.variable} antialiased rebrand-body flex flex-col min-h-100dvh overflow-visible z-1000 bg-background text-foreground __variable_854f3f __variable_ac1131 chakra-ui-light`}
       >
         {children}
       </body>

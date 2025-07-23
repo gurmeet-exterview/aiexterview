@@ -21,5 +21,16 @@ export default function Layout({
         </div>
       </SidebarInset>
     </SidebarProvider>
+//     <SidebarProvider defaultOpen={true}>
+//   <div className="flex min-h-screen w-full">
+//     <RockstarSidebar />
+//     <SidebarInset className="flex flex-col bg-[#FAFAFA] flex-grow overflow-auto">
+//       <div className="pl-5 origin-top-left w-full h-full">
+//         {children}
+//       </div>
+//     </SidebarInset>
+//   </div>
+// </SidebarProvider>
+
   );
 }
