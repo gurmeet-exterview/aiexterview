@@ -72,7 +72,7 @@ const MainContent = ({ onAddSecretClick }: MainContentProps) => {
 // --- Sidebar Component ---
 const Sidebar = ({ onClose }: SidebarProps) => {
   return (
-    <div className="absolute inset-y-0 right-0 w-2/4 bg-white border-l border-gray-200 p-4 shadow-lg z-50">
+    <div className="absolute inset-y-0 right-0 w-[40%] bg-white border-l border-gray-200 p-4 shadow-lg z-50">
       {/* Pass the onClose prop to the AddSecret component */}
       <AddSecret onClose={onClose} />
     </div>

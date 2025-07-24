@@ -13,7 +13,7 @@ export default function UI(): any {
       
       <div
         className={`flex flex-col min-h-screen transition-all duration-300 ${
-          isCollapsed ? "ml-16" : "ml-64"
+          isCollapsed ? "ml-16" : "ml-64 px-6 py-4"
         }`}
       >
         <VoiceManagement />

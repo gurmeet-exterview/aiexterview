@@ -96,7 +96,7 @@ export default function ConversationDashboard({
       <div className={cn("bg-white", headerMarginTop)} style={!acknowledged ? { marginTop: alertHeight } : undefined}>
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between mt-18">
-            <div className="flex items-center border border-gray-400 py-2 px-3 rounded-3xl space-x-2 font-semibold">
+            <div className="flex items-center border border-gray-400 py-2 px-3 rounded-3xl space-x-2 font-semibold ">
               <div className="w-2 h-2 bg-black rounded-full"></div>
               <span className="text-sm text-gray-800">Active calls:</span>
               <span className="text-sm font-bold">0</span>
@@ -106,12 +106,14 @@ export default function ConversationDashboard({
             <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
               <DialogTrigger asChild>
                 <Button variant="ghost" size="sm" className="h-10 w-10 p-0 mr-5 hover:bg-gray-100 rounded-xl cursor-pointer">
-                  <Settings className="h-2 w-2 p-1 text-gray-800" />
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" 
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-settings w-[18px] h-[18px]">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px] p-6 bg-white border border-gray-200 shadow-xl font-waldenburg-ht">
+              <DialogContent className="sm:max-w-[500px] p-6 bg-white border border-gray-200 shadow-xl  font-waldenburg-ht">
                 <DialogHeader className="pb-4">
-                  <DialogTitle className="flex items-center gap-3 text-lg font-semibold text-gray-900 ">
+                  <DialogTitle className="flex items-center gap-3 text-lg font-semibold text-gray-900 rounded-2xl ">
                     <Settings className="h-9 w-9 text-gray-700 border border-gray-50 px-2 rounded-lg" />
                     Dashboard settings
                   </DialogTitle>
@@ -122,12 +124,9 @@ export default function ConversationDashboard({
 
                 <div className="space-y-4">
                   {/* Chart Item */}
-                  <div className="flex items-center justify-between py-3 px-2 rounded-xl hover:bg-gray-50 cursor-pointer">
+                  <div className="flex items-center justify-between py-1 px-2 rounded-xl hover:bg-gray-50 cursor-pointer">
                     <div className="flex items-center gap-3">
-                      {/* <div className="w-8 h-8 flex items-center justify-center">
-                        <BarChart3 className="h-5 w-5 text-gray-600 " />
-                      </div> */}
-                      <div className="w-7 h-7 bg-white p-1 rounded mx-auto mb-4 text-black">
+                      <div className="w-7 h-7 bg-white p-1 rounded mx-auto mb-4 py- text-black">
               <BarChart3 className="w-full h-full bg-white" />
             </div>
                       <div>
@@ -158,16 +157,16 @@ export default function ConversationDashboard({
                   </div>
 
                   {/* Add Chart Button */}
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start gap-2 h-10 border-dashed
-                     border-gray-300 text-gray-800 hover:text-gray-900  cursor-pointer">
-                    <div className="flex items-center border-2 border-gray-800 py-1 px-2 rounded-xl 
-                    space-x-2 font-semibold hover:bg-gray-50 font-waldenburg-ht ">
-                      <Plus className="h-2.5 w-2.5" />
+                  <button
+                   
+                    className="w-full justify-start gap-2 h-10 
+                      text-gray-800 hover:text-gray-900   cursor-pointer">
+                    <div className="flex items-center  py-1 px-2 rounded-xl border border-gray-300
+                    space-x-2 font-semibold hover:bg-gray-50 font-waldenburg-ht w-26 h-10 ">
+                      <Plus className="h-2.5 w-2.5 mr-1" />
                       Add chart
                     </div>
-                  </Button>
+                  </button>
                 </div>
               </DialogContent>
             </Dialog>

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 // Import the specific icons you are using from lucide-react
-import { Settings, ArrowLeft, ArrowRight, ChevronRightCircle, ChevronLeft, ChevronLeftIcon, ChevronRightIcon, BookText, MessageCircle } from "lucide-react";
+import { Settings, ArrowLeft, ArrowRight, ChevronRightCircle, BookText, MessageCircle } from "lucide-react";
 import Customprogressbar from "./customprogressbar";
 
 export default function Subheader() {
@@ -67,10 +67,10 @@ export default function Subheader() {
                                     <span>
                                         <div className="flex justify-end w-full space-x-2 mt-auto">
                                             <button className="p-2 rounded-full bg-white border border-gray-300 cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400">
-                                                <ChevronLeftIcon className="w-6 h-6 text-gray-600" />
+                                                <ArrowLeft  className="w-5.5 h-5.5 text-gray-600" />
                                             </button>
                                             <button className="p-2 rounded-full bg-white border border-gray-300 cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400">
-                                                <ChevronRightIcon className="w-6 h-6 text-gray-600" />
+                                                <ArrowRight  className="w-5.5 h-5.5 text-gray-600" />
                                             </button>
                                         </div>
                                     </span>

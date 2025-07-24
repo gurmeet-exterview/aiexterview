@@ -90,7 +90,7 @@ const MainContent = ({ onAddWebhookClick }: MainContentProps) => {
 // --- Sidebar Component ---
 const Sidebar = ({ onClose }: SidebarProps) => {
   return (
-    <div className="absolute inset-y-0 right-0 w-2/4 bg-white border-l border-gray-200 p-4 shadow-lg z-50">
+    <div className="absolute inset-y-0 right-0 w-[40%] bg-white border-l border-gray-200 p-4 shadow-lg z-50">
       {/* Pass the onClose prop to the AddWebhook component */}
       <AddWebhook onClose={onClose} />
     </div>
@@ -123,8 +123,10 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
       aria-describedby="radix-:r64:"
       aria-labelledby="radix-:r63:"
       data-state="open"
-      className="fixed inset-y-0 right-0 z-50 h-full  max-sm:!w-full !w-[600px] !max-w-none  p-6  transition ease-in-out data-[state=open]:animate-in data-[state=open]:duration-400 data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm"
-    >
+      className="fixed inset-y-0 right-0 z-50 h-full  max-sm:!w-full !w-[600px] !max-w-none  p-6 transition
+       ease-in-out data-[state=open]:animate-in data-[state=open]:duration-400 data-[state=closed]:animate-out 
+       data-[state=closed]:duration-300 
+      data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm"  >
       <div className="stack h-full">
         {/* Header */}
         <div className="flex flex-col space-y-2 text-center sm:text-left">
@@ -216,8 +218,8 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
           </div>
 
           {/* Headers Section */}
-          <div className="relative p-2 rounded-[20px] border border-gray-alpha-100 bg-[rgba(0,0,0,.02)]">
-            <div className="relative flex flex-wrap items-center gap-2 px-4 py-4 xs:flex-nowrap">
+          <div className="relative p-1.5 rounded-[20px] border border-gray-alpha-100 bg-[rgba(0,0,0,.02)]">
+            <div className="relative flex flex-wrap items-center gap-2 px-4 py-1 xs:flex-nowrap">
               <div>
                 <p className="text-md text-foreground font-medium">Headers</p>
                 <p className="text-sm text-subtle font-normal">
@@ -348,7 +350,7 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
           </button>
           <button
             type="button"
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-foreground px-3 text-sm font-medium text-background transition-colors duration-75 hover:bg-gray-alpha-800 active:bg-gray-alpha-700"
+            className="inline-flex h-9 items-center justify-center rounded-xl bg-black text-white  px-3 text-sm font-medium transition-colors duration-75 hover:bg-gray-alpha-800 active:bg-gray-alpha-700"
           >
             Add webhook
           </button>

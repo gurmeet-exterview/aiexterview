@@ -6,7 +6,7 @@ function Subscriptiondata() {
     return (
 
         <div className="w-full text-start hidden md:flex flex-nowrap" id="plans">
-            <div className="relative z-1 w-[220px] lg:w-[280px] shrink-0 py-1">
+            <div className="relative z-1 w-[220px] lg:w-[280px] shrink-0 py-1 shadow-lg/20 ">
                 <div className="h-44 mb-16 mt-1 grow flex justify-start items-start"></div>
                 <div className='ml-3'>
                     <div>
@@ -240,17 +240,18 @@ function Subscriptiondata() {
                                             <div>
                                                 <div style={{ opacity: `1` }}>
                                                     <div className="hstack items-baseline gap-2">
-                                                        <p className="text-foreground font-bold text-3xl">$0<span className="text-md text-foreground font-normal">/forever</span></p>
+                                                        <p className="text-foreground font-bold text-3xl">$0<span className="text-[18px] text-foreground font-normal">/forever</span></p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="h-10">
-                                            <p className="text-md text-subtle font-normal">For individuals who want to try out the most advanced AI audio</p>
+                                            <p className="text-md text-subtle text-gray-400 font-semibold">For individuals who want to try out the most advanced AI audio</p>
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 
+                                        radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full hover:bg-gray-50 cursor-pointer">Subscribe</button>
                                     </div>
                                 </div>
                             </div>
@@ -684,17 +685,19 @@ function Subscriptiondata() {
                                             <div>
                                                 <div style={{ opacity: `1` }}>
                                                     <div className="hstack items-baseline gap-2">
-                                                        <p className="text-foreground font-bold text-3xl">$5<span className="text-md text-foreground font-normal">/month</span></p>
+                                                        <p className="text-foreground font-bold text-3xl">$5<span className="
+                                                         text-[18px] font-normal">/month</span></p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="h-10">
-                                            <p className="text-md text-subtle font-normal">For hobbyists creating projects with AI audio</p>
+                                            <p className="text-md text-subtle text-gray-400 font-semibold">For hobbyists creating projects with AI audio</p>
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 
+                                        radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full hover:bg-gray-50 cursor-pointer">Subscribe</button>
                                     </div>
                                 </div>
                             </div>
@@ -1145,17 +1148,18 @@ function Subscriptiondata() {
                                                 <div style={{ opacity: `1` }}>
                                                     <div className="hstack items-baseline gap-2">
                                                         <p className="font-bold text-xl line-through text-gray-600">$22</p>
-                                                        <p className="text-foreground font-bold text-3xl">$11<span className="text-md text-foreground font-normal">/month</span></p>
+                                                        <p className="text-foreground font-bold text-3xl">$11<span className="text-[18px] text-foreground font-normal">/month</span></p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="h-10">
-                                            <p className="text-md text-subtle font-normal">For creators making premium content for global audiences</p>
+                                            <p className="text-md text-subtle text-gray-400 font-semibold">For creators making premium content for global audiences</p>
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-black text-white shadow-none hover:bg-gray-alpha-800 radix-state-open:bg-gray-alpha-700 active:bg-gray-alpha-700 disabled:bg-gray-alpha-400 disabled:text-gray-100 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-black text-white shadow-none hover:bg-gray-alpha-800 radix-state-open:bg-gray-alpha-700 active:bg-gray-alpha-700 
+                                        disabled:bg-gray-alpha-400 disabled:text-gray-100 h-9 px-3 rounded-[10px] w-full hover:bg-gray-900  cursor-pointer">Subscribe</button>
                                     </div>
                                 </div>
                             </div>
@@ -1603,17 +1607,18 @@ function Subscriptiondata() {
                                             <div>
                                                 <div style={{ opacity: `1` }}>
                                                     <div className="hstack items-baseline gap-2">
-                                                        <p className="text-foreground font-bold text-3xl">$99<span className="text-md text-foreground font-normal">/month</span></p>
+                                                        <p className="text-foreground font-bold text-3xl">$99<span className="text-[18px] text-foreground font-normal">/month</span></p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="h-10">
-                                            <p className="text-md text-subtle font-normal">For creators ramping up their content production</p>
+                                            <p className="text-md text-subtle text-gray-400 font-semibold "> For creators ramping up their content production</p>
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background
+                                         disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full hover:bg-gray-50 cursor-pointer">Subscribe</button>
                                     </div>
                                 </div>
                             </div>
@@ -2071,7 +2076,8 @@ function Subscriptiondata() {
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background
+                                         disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full hover:bg-gray-50 cursor-pointer">Subscribe</button>
                                     </div>
                                 </div>
                             </div>
@@ -2529,7 +2535,8 @@ function Subscriptiondata() {
                                         </div>
                                     </div>
                                     <div className="mt-3">
-                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full">Subscribe</button>
+                                        <button data-loading="false" className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background
+                                         disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-9 px-3 rounded-[10px] w-full hover:bg-gray-50 cursor-pointer">Subscribe</button>
                                     </div>
                                 </div>
                             </div>
