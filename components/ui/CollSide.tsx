@@ -83,7 +83,7 @@ const NavItem: React.FC<NavItemProps> = ({
   isCollapsed,
 }) => (
   <li>
-    <a
+    <Link
       href={href}
       className={cn(
         "flex items-center rounded-lg text-sm font-semibold transition-all duration-200",
@@ -95,7 +95,7 @@ const NavItem: React.FC<NavItemProps> = ({
     >
       <Icon className={cn("h-6 w-6", !isCollapsed && "mr-3")} />
       {!isCollapsed && <span className="whitespace-nowrap">{label}</span>}
-    </a>
+    </Link>
   </li>
 );
 
