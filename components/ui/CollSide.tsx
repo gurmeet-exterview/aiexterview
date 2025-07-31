@@ -723,7 +723,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed }) => {
     <>
       {/* Mobile Top Bar */}
       <div className="md:hidden flex items-center justify-between p-4 border-b bg-white z-40">
-        <span className="text-xl font-bold text-gray-800">IIElevenLabs</span>
+        {/* <span className="text-xl font-bold text-gray-800">IIElevenLabs</span> */}
         <button
           onClick={() => setIsMobileOpen(true)}
           className="p-2 text-gray-800"

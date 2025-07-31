@@ -1316,6 +1316,8 @@ const VoiceManagement = () => {
                 <div className="flex items-center gap-2 w-full">
                     <div className="relative flex-1">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <FileUp className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 cursor-pointer" />
+
                         <Input
                             placeholder="Search My Voices..."
                             className="pl-10 pr-4 h-10 rounded-xl md:rounded-lg w-full"
@@ -1332,10 +1334,10 @@ const VoiceManagement = () => {
                         </Button>
                     </div>
 
-                    {/* Desktop Buttons */}
-                    <Button variant="ghost" size="icon" className="h-10 w-10 border border-gray-300 rounded-lg hidden md:flex">
+                {/* Desktop Buttons */}
+                    {/* <Button variant="ghost" size="icon" className="h-10 w-10 border border-gray-300 rounded-lg hidden md:flex">
                         <DocumentUploadIcon />
-                    </Button>
+                    </Button>     */}
                     <Button variant="ghost" size="sm" className="hidden md:flex border border-gray-300">
                         <ArrowDownNarrowWide className="w-4 h-4 mr-1" />
                         Latest
