@@ -36,83 +36,68 @@ export default function Sub({ isCollapsed }: SubProps): JSX.Element {
 
     return (
         <>
-            <header
-                className={`fixed top-0 z-[10] border-b bg-background/90 backdrop-blur-[8px]
-                            transition-[left,width,margin-top] duration-300 ease-in-out p-5
-                            ${headerMarginTopClass}`}
-                style={{
-                    left: headerLeft,
-                    width: headerWidth,
-                    height: 'var(--eleven-header-height)' // Keep using CSS var here if it's consistently defined
-                }}
-            >
-                <div className="h-[var(--eleven-header-height)] w-full justify-between mx-auto hstack items-center border-b-0 max-w-[calc(105rem)] px-8">
-                    <div>
-                        <h3 data-testid="page-title" className="font-waldenburg-ht text-lg text-foreground font-semibold">
-                            Subscription
-                        </h3>
-                    </div>
-                    {/* <nav className="inline-flex text-subtle border border-subtle items-center justify-center rounded-[10px] bg-none h-9 p-1 border-none"></nav> */}
-                    <div className="flex-1"></div>
-                    <div className="hstack items-center max-h-full w-fit gap-3">
-                        <button
-                            type="button"
-                            aria-haspopup="dialog"
-                            aria-expanded="false"
-                            aria-controls="radix-:r3r:"
-                            data-state="closed"
-                            className="relative inline-flex items-center justify-center cursor-pointer hover:bg-gray-50 whitespace-nowrap font-medium
-                             transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-300 
-                            disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-8 px-2.5 rounded-lg text-xm" >
-                            <MessageCircle className="w-4 h-4 text-[inherit] opacity-100 -ml-[3px] mr-[5px]" />
-                            Feedback
-                        </button>
-                        <a
-                            target="_blank"
-                            className="relative inline-flex items-center justify-center hover:bg-gray-50 whitespace-nowrap font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-8 px-2.5 rounded-lg text-xm w-full"
-                            href="/docs/introduction"
-                        >
-                            <BookText className="w-4 h-4 text-[inherit] opacity-100 -ml-[3px] mr-[5px]" />
-                            Documentation
-                        </a>
-                        <div className="hstack items-center gap-3 ">
-                            <button className="inline-flex justify-center hover:bg-gray-50 cursor-pointer  whitespace-nowrap font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 px-2.5 rounded-lg text-xm group relative hstack items-center gap-1.5 h-8 ps-2 w-full">
-                                <div className="hstack">
-                                    <div className="rounded-full w-5 h-5 min-w-5 min-h-5 overflow-hidden bg-gray-solid-100 shrink-0">
-                                        <img
-                                            alt="Ask El"
-                                            loading="lazy"
-                                            width="20"
-                                            height="20"
-                                            decoding="async"
-                                            data-nimg="1"
-                                            src="/app_assets/image_assets/_next/image?url=%2Fapp_assets%2F_next%2Fstatic%2Fmedia%2Fel-orb.13ecf279.png&w=48&q=75"
-                                            style={{ color: 'transparent' }}
-                                        />
-                                    </div>
-                                    <div className="rounded-full w-5 h-5 min-w-5 min-h-5 overflow-hidden bg-gray-100 -ml-2 border-2 border-background shrink-0">
-                                        <img
-                                            alt="Gurmeet Singh"
-                                            loading="lazy"
-                                            width="20"
-                                            height="20"
-                                            decoding="async"
-                                            data-nimg="1"
-                                            src="https://via.placeholder.com/20"
-                                            style={{ color: 'transparent' }}
-                                        />
-                                    </div>
-                                </div>
-                                <div className="mr-1">Talk to El</div>
-                            </button>
-                        </div>
-                        <button className="relative inline-flex items-center justify-center hover:bg-gray-50 cursor-pointer whitespace-nowrap font-medium transition-colors duration-75 focus-ring disabled:pointer-events-auto data-[loading='true']:!text-transparent bg-background border border-gray-alpha-200 hover:bg-gray-alpha-50 active:bg-gray-alpha-50 radix-state-open:bg-gray-alpha-50 hover:border-gray-alpha-300 text-foreground shadow-none active:border-gray-alpha-300 disabled:bg-background disabled:text-gray-300 radix-state-open:border-gray-alpha-300 h-8 px-2.5 rounded-lg text-xm">
-                            <Settings className="w-4 h-4 text-[inherit] opacity-100 -ml-[3px] mr-[5px]" />
-                            Manage subscription
-                        </button>
-                    </div>
-                </div>
-            </header>
+           <header
+  className={`fixed top-0 z-[10] w-full border-b bg-background/90 backdrop-blur-[8px]
+    transition-[left,width,margin-top] duration-300 ease-in-out p-4 sm:p-5`}
+  style={{
+    left: headerLeft,
+    width: headerWidth,
+    height: 'var(--eleven-header-height)',
+  }}
+>
+  <div className="max-w-[105rem] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 px-4 sm:px-8">
+    {/* Title */}
+    <h3
+      data-testid="page-title"
+      className="text-lg font-semibold text-foreground font-waldenburg-ht"
+    >
+      Subscription
+    </h3>
+
+    {/* Right side actions */}
+    <div className="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto">
+      <button
+        type="button"
+        className="inline-flex items-center justify-center h-8 px-2.5 text-sm font-medium text-foreground bg-background border border-gray-alpha-200 rounded-lg transition-colors hover:bg-gray-alpha-50 hover:border-gray-alpha-300 active:bg-gray-alpha-50 active:border-gray-alpha-300"
+      >
+        <MessageCircle className="w-4 h-4 mr-1" />
+        Feedback
+      </button>
+
+      <a
+        href="/docs/introduction"
+        target="_blank"
+        className="inline-flex items-center justify-center h-8 px-2.5 text-sm font-medium text-foreground bg-background border border-gray-alpha-200 rounded-lg transition-colors hover:bg-gray-alpha-50 hover:border-gray-alpha-300 active:bg-gray-alpha-50 active:border-gray-alpha-300"
+      >
+        <BookText className="w-4 h-4 mr-1" />
+        Documentation
+      </a>
+
+      <button className="inline-flex items-center gap-2 px-2.5 h-8 text-sm font-medium text-foreground bg-background border border-gray-alpha-200 rounded-lg hover:bg-gray-alpha-50 hover:border-gray-alpha-300 transition-colors">
+        <div className="flex items-center -space-x-2">
+          <img
+            src="/app_assets/image_assets/_next/image?url=%2Fapp_assets%2F_next%2Fstatic%2Fmedia%2Fel-orb.13ecf279.png&w=48&q=75"
+            alt="Ask El"
+            className="w-5 h-5 rounded-full bg-gray-100"
+          />
+          <img
+            src="https://via.placeholder.com/20"
+            alt="Gurmeet Singh"
+            className="w-5 h-5 rounded-full border-2 border-background"
+          />
+        </div>
+        <span className="hidden xs:inline">Talk to El</span>
+      </button>
+
+      <button className="inline-flex items-center justify-center h-8 px-2.5 text-sm font-medium text-foreground bg-background border border-gray-alpha-200 rounded-lg hover:bg-gray-alpha-50 hover:border-gray-alpha-300 transition-colors">
+        <Settings className="w-4 h-4 mr-1" />
+        <span className="hidden sm:inline">Manage subscription</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
 
             <main
                 className="flex-1"
