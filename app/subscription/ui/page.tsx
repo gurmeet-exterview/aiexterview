@@ -80,7 +80,7 @@ export default function MainLayout(): JSX.Element {
       <div
         className={`
           flex flex-col flex-1 transition-all duration-300
-          pt-16 md:pt-4
+           pt:0 md:pt-16
           ${isCollapsed ? "md:ml-16" : "md:ml-64"}
           overflow-y-auto
         `}

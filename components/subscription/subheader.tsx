@@ -65,11 +65,11 @@ export default function Subheader() {
                                         2 months free
                                     </span>
                                     <span>
-                                        <div className="flex justify-end w-full space-x-2 mt-auto">
-                                            <button className="p-2 rounded-full bg-white border border-gray-300 cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                                        <div className="flex justify-end w-full space-x-2 mt-auto lg:hidden md:block ">
+                                            <button className="p-2 rounded-full bg-white border-2 border-gray-300 cursor-pointer hover:bg-gray-50 ">
                                                 <ArrowLeft  className="w-5.5 h-5.5 text-gray-600" />
                                             </button>
-                                            <button className="p-2 rounded-full bg-white border border-gray-300 cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                                            <button className="p-2 rounded-full bg-white border-2 border-gray-300 cursor-pointer hover:bg-gray-50 ">
                                                 <ArrowRight  className="w-5.5 h-5.5 text-gray-600" />
                                             </button>
                                         </div>
