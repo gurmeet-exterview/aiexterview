@@ -15,26 +15,26 @@ export default function Subheader() {
 
     return (
         <>
-            <div className="w-full mt-4 p-4 relative z-[1]">
+            <div className="w-full p-4 relative z-[1]">
                 <div className="grid grid-cols-1 lg:grid-cols-1 gap-6">
                     <div className="lg:col-span-2">
                         <p className="text-foreground font-normal text-2xl md:text-base">
                             There are
                             <span className="inline-block align-middle -translate-y-[1px]">
                                 <div className="flex" style={{ opacity: 1 }}>
-                                    <Customprogressbar progress={75} />
+                                    <Customprogressbar progress={20} />
                                 </div>
                             </span>
-                            10,000 credits remaining on your
+                            9,658 credits remaining on your <></>
                             <div className="inline-flex items-center text-xs px-2.5 h-6 rounded-full font-medium transition-colors whitespace-nowrap focus-ring  border-transparent bg-gray-100  text-foreground mx-0.5 max-md:text-lg max-md:h-[1.9rem]">
                                 Free
                             </div>
-                            plan
+                            <span className="pl-1">plan</span>
                         </p>
-                        <p className="text-gray-500 font-semibold text-lg md:text-sm">Your credits reset on 3rd Apr</p>
+                        <p className="text-gray-500 mt-1 text-lg md:text-sm">Your credits reset on 3rd Apr</p>
                         <div className="lg:col-span-1 flex flex-col justify-between items-start">
                             <div className="flex flex-wrap items-center justify-between w-full mb-4 text-sm">
-                                <p className="text-gray-500 font-semibold text-lg md:text-sm">
+                                <p className="text-gray-500 mt-1 mb-1 text-lg md:text-sm">
                                     Subscribe for more credits and full access to all features
                                 </p>
                                 {/* Wrap right-aligned content in a div */}

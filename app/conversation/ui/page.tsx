@@ -1,80 +1,4 @@
-// "use client";
 
-// import { useState } from "react";
-// import Sidebar from "@/components/ui/CollSide";
-// import ConversationDashboard from "@/components/ui/conversational-header";
-
-// export default function DashboardLayout() {
-//   const [isCollapsed, setIsCollapsed] = useState(false);
-
-//   // Automatically determine the sidebar width
-//   const sidebarWidth = isCollapsed ? "64px" : "256px";
-
-//   // Optional: alert height could be dynamic or fixed
-//   const alertHeight = "48px";
-
-//   return (
-//     <div>
-//       {/* Sidebar component */}
-//       <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />
-
-//       {/* Main content area */}
-//       <div
-//         className={`flex flex-col min-h-screen transition-all duration-300 ${
-//           isCollapsed ? "ml-16" : "ml-64"
-//         }`}
-//       >
-//         {/* Pass layout props once here */}
-//         <ConversationDashboard
-//           isCollapsedSidebar={isCollapsed}
-//           sidebarWidth={sidebarWidth}
-//           alertHeight={alertHeight}
-//         />
-//       </div>
-//     </div>
-//   );
-// }
-
-// // src/app/ui/page.tsx
-// "use client";
-
-// import { useState } from "react";
-// import Sidebar from "@/components/ui/CollSide";
-// import ConversationDashboard from "@/components/ui/conversational-header";
-
-// export default function DashboardLayout() {
-//   const [isCollapsed, setIsCollapsed] = useState(false);
-
-//   // Sidebar widths for desktop
-//   const sidebarWidth = isCollapsed ? "64px" : "256px";
-
-//   // Optional alert height
-//   const alertHeight = "48px";
-
-//   return (
-//     <div className="min-h-screen w-full flex flex-col md:flex-row">
-//       {/* Sidebar overlays on mobile, static on desktop */}
-//       <Sidebar isCollapsed={isCollapsed} setIsCollapsed={setIsCollapsed} />
-
-//       {/* Main content area */}
-//       <div
-//         className={`
-//           flex flex-col w-full transition-all duration-300 
-//           pt-4 
-//           ${isCollapsed ? "md:ml-16" : "md:ml-64"}
-//         `}
-//       >
-//         <ConversationDashboard
-//           isCollapsedSidebar={isCollapsed}
-//           sidebarWidth={sidebarWidth}
-//           alertHeight={alertHeight}
-//         />
-//       </div>
-//     </div>
-//   );
-// }
-
-// new code 
 "use client";
 
 import { useState } from "react";
@@ -87,7 +11,7 @@ export default function DashboardLayout() {
   // Sidebar width for desktop
   const sidebarWidth = isCollapsed ? 64 : 256; // in px
   // Sidebar height for mobile
-  const sidebarHeight = isCollapsed ? 48 : 64; // in px
+  const sidebarHeight = isCollapsed ? 48 : 5; // in px
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen">

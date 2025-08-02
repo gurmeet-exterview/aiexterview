@@ -16,8 +16,8 @@ function Customprogressbar({ progress }: { progress: number }) {
         cx="15"
         cy="26"
       />
-      {/* <circle
-        stroke="#3182ce"
+      <circle
+        stroke="#000"
         fill="transparent"
         strokeWidth={stroke}
         strokeDasharray={circumference + " " + circumference}
@@ -25,8 +25,8 @@ function Customprogressbar({ progress }: { progress: number }) {
         strokeLinecap="round"
         r={normalizedRadius}
         cx="15"
-        cy="28"
-      /> */}
+        cy="26"
+      />
     </svg>
   );
 }

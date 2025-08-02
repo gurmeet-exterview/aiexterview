@@ -36,7 +36,7 @@ export default function UI(): React.ReactElement {
   return React.createElement(
     React.Fragment,
     null,
-    React.createElement(Sidebar, { isCollapsed, setIsCollapsed }),
+    React.createElement(Sidebar),
     React.createElement(
       "div",
       {

@@ -41,7 +41,7 @@ const NotificationBar = () => {
         Acknowledge
       </button>
     </div> */}
-  <SettingComponent />
+  <SettingComponent  />
   <Workspace />
   <Postcall />
   </>

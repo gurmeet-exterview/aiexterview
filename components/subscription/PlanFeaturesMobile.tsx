@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Check, X } from 'lucide-react';
 import * as Collapsible from '@radix-ui/react-collapsible';
+import Faq from './faq';
 
 // ==============================
 // TYPE DEFINITIONS
@@ -909,8 +910,8 @@ const cn = (...classes: (string | boolean | undefined | null)[]) => {
 
 // Component for a single feature row
 const FeatureItem = ({ name, value, isAvailable }: Feature) => (
-  <div className="flex justify-between items-center py-4 border-b border-gray-200 last:border-b-0">
-    <p className="text-sm text-gray-700 dark:text-gray-300">
+  <div className="flex justify-between items-center py-4 border-b  border-gray-200 last:border-b-0">
+    <p className="text-sm text-gray-700 dark:text-gray-300 border-b-2 border-green-950 border-dotted">
       {name}
     </p>
     <div className="flex items-center space-x-2">
@@ -928,7 +929,7 @@ const CollapsibleSection = ({ title, features }: PlanSection) => {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <Collapsible.Root open={isOpen} onOpenChange={setIsOpen} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4">
+    <Collapsible.Root open={isOpen} onOpenChange={setIsOpen} className="bg-white dark:bg-gray-800 rounded-lg  p-4">
       <Collapsible.Trigger asChild>
         <div className="flex justify-between items-center w-full cursor-pointer">
           <h2 className="text-lg font-semibold">{title}</h2>
@@ -941,7 +942,7 @@ const CollapsibleSection = ({ title, features }: PlanSection) => {
         </div>
       </Collapsible.Trigger>
       <Collapsible.Content className="mt-4">
-        <div className="divide-y divide-gray-200 dark:divide-gray-700">
+        <div className=" divide-gray-200 dark:divide-gray-700">
           {features.map((feature, featureIndex) => (
             <FeatureItem
               key={featureIndex}
@@ -977,16 +978,16 @@ const PlanDetails = () => {
               <div className="flex items-center space-x-2">
                 <h1 className="text-xl font-semibold">{selectedPlan.planName}</h1>
                 {selectedPlan.status && (
-                  <span className="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-green-900 dark:text-green-300">
+                  <span className="bg-gray-100 text-gray-900 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-gray-900 dark:text-gray-300">
                     {selectedPlan.status}
                   </span>
                 )}
               </div>
-              <p className="text-4xl font-bold mt-2">
+              <p className="text-3xl font-bold mt-2">
                 {selectedPlan.price}
-                <span className="text-lg font-normal text-gray-500 dark:text-gray-400">{selectedPlan.pricePeriod}</span>
+                <span className="text-lg font-normal text-gray-900 dark:text-gray-400">{selectedPlan.pricePeriod}</span>
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              <p className="text-md text-gray-500 dark:text-gray-400 mt-1">
                 {selectedPlan.priceDescription}
               </p>
             </div>
@@ -1000,8 +1001,7 @@ const PlanDetails = () => {
       </div>
 
       {/* Bottom Plan Selector — Mobile Only */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 border-t dark:border-gray-700 shadow-md flex flex-col items-center justify-center md:hidden px-4 py-4 space-y-4">
-        {/* Scrollable Plans Row */}
+      {/* <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 border-t dark:border-gray-700 shadow-md flex flex-col items-center justify-center md:hidden px-4 py-4 space-y-4">
         <div className="w-full flex items-center space-x-2 overflow-x-auto custom-scrollbar-hidden transition ease-in-out  ">
             <style>
                 {
@@ -1020,7 +1020,7 @@ const PlanDetails = () => {
               key={plan}
               onClick={() => setSelectedPlanName(plan)}
               className={cn(
-                "flex-shrink-0 px-4 py-2 rounded-full border text-sm font-medium whitespace-nowrap transition-colors duration-200",
+                "flex-shrink-0 px-4 py-1 cursor-pointer rounded-xl border text-sm font-medium whitespace-nowrap transition-colors duration-200",
                 selectedPlanName === plan
                   ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
                   : "bg-white text-gray-700 border-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
@@ -1031,12 +1031,12 @@ const PlanDetails = () => {
           ))}
         </div>
 
-        {/* Subscribe Button Below */}
-        <button className="py-2 w-full rounded-lg bg-black text-white text-sm font-medium whitespace-nowrap hover:bg-gray-800 dark:bg-gray-50 dark:text-black dark:hover:bg-gray-200 transition-colors duration-200">
+       <button className="py-2 w-full rounded-lg bg-gray-500 text-white text-sm font-medium whitespace-nowrap hover:bg-gray-800 dark:bg-gray-50 dark:text-black dark:hover:bg-gray-200 transition-colors duration-200">
           Subscribe
         </button>
-      </div>
+      </div> */}
     </div>
+    
   );
 };
 

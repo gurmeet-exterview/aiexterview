@@ -52,21 +52,21 @@ const MainContent = ({ onAddWebhookClick }: MainContentProps) => {
                 <span className="css-8b45rq">Loading...</span>
               </div>
             </div>
-            <CircleCheckBig className="w-[18px] h-[18px] opacity-50 transition-all duration-200 text-subtle" />
+            <CircleCheckBig className="w-[18px] h-[18px] opacity-50 transition-all duration-200 text-gray-500" />
           </div>
           <p className="text-xs text-foreground font-normal opacity-0 delay-1000 transition-opacity duration-200">
             <span className="text-subtle transition-color duration-200">Saved</span>
           </p>
         </div>
       </div>
-      <p className="text-sm text-subtle font-normal">Configure workspace-wide settings for Conversational AI</p>
+      <p className="text-sm text-gray-500 font-normal">Configure workspace-wide settings for Conversational AI</p>
       <div className="border-b my-6"></div>
       <div className="space-y-4">
         <div className="relative p-2 bg-[rgba(0,0,0,.02)] rounded-[20px] border border-gray-alpha-100">
           <div className="relative flex gap-2 px-4 py-4 flex-wrap lg:flex-nowrap items-start lg:items-center">
             <div className="grow">
               <p className="text-md text-foreground font-medium">Conversation Initiation Client Data Webhook</p>
-              <p className="text-sm text-subtle font-normal">Configure the webhook that will be called when a new <span className="text-sm text-foreground font-normal">Twilio phone call or SIP trunk call </span>conversation begins.</p>
+              <p className="text-sm text-gray-500 font-normal">Configure the webhook that will be called when a new <span className="text-sm text-black font-normal">Twilio phone call or SIP trunk call </span>conversation begins.</p>
             </div>
             <button
               type="button"
@@ -75,7 +75,7 @@ const MainContent = ({ onAddWebhookClick }: MainContentProps) => {
               aria-expanded="false"
               aria-controls="radix-:r49:"
               data-state="closed"
-              className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring border border-gray-alpha-200 hover:bg-[rgba(0,0,0,.02)] active:bg-gray-100 text-foreground shadow-none disabled:bg-background disabled:text-gray-300 h-9 px-3 rounded-[10px] bg-gray-100 cursor-pointer"
+              className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring border border-gray-alpha-200 hover:bg-[rgba(0,0,0,.02)] active:bg-white text-foreground shadow-none disabled:bg-background disabled:text-gray-300 h-9 px-3 rounded-[10px] bg-white cursor-pointer"
             >
               Add webhook
             </button>
@@ -90,9 +90,11 @@ const MainContent = ({ onAddWebhookClick }: MainContentProps) => {
 // --- Sidebar Component ---
 const Sidebar = ({ onClose }: SidebarProps) => {
   return (
-    <div className="absolute inset-y-0 right-0 w-[30%] bg-white border-l border-gray-200 p-4 shadow-lg z-50">
-      {/* Pass the onClose prop to the AddWebhook component */}
-      <AddWebhook onClose={onClose} />
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/30">
+      {/* Sidebar panel */}
+      <div className="h-full w-full sm:w-[30%] bg-white border-l border-gray-200 p-4 shadow-lg">
+        <AddWebhook onClose={onClose} />
+      </div>
     </div>
   );
 };
@@ -108,6 +110,7 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
 
   const updateHeaderField = (id: string, field: 'key' | 'value', value: string) => {
     setHeaders(headers.map(header =>
+      
       header.id === id ? { ...header, [field]: value } : header
     ));
   };
@@ -118,23 +121,35 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
 
   return (
     <div
-      role="dialog"
-      id="radix-:r62:"
-      aria-describedby="radix-:r64:"
-      aria-labelledby="radix-:r63:"
-      data-state="open"
-      className="fixed inset-y-0 right-0 z-50 h-full w-full max-w-[600px] sm:max-w-sm bg-white p-6 overflow-y-auto transition ease-in-out
-    data-[state=open]:animate-in data-[state=open]:duration-400 
+  role="dialog"
+  id="radix-:r62:"
+  aria-describedby="radix-:r64:"
+  aria-labelledby="radix-:r63:"
+  data-state="open"
+  className="fixed inset-y-0 right-0 z-50 h-full w-full max-w-[600px] sm:max-w-sm bg-white p-6 
+    overflow-y-auto custom-scrollbar-hidden transition ease-in-out
+    data-[state=open] 
+    :animate-in data-[state=open]:duration-400 
     data-[state=closed]:animate-out data-[state=closed]:duration-300 
     data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
-    >
+>
+   <style>{`
+        .custom-scrollbar-hidden::-webkit-scrollbar {
+          display: none;
+        }
+        .custom-scrollbar-hidden {
+          -ms-overflow-style: none; /* IE and Edge */
+          scrollbar-width: none; /* Firefox */
+        }
+      `}</style>
+
       <div className="stack h-full">
         {/* Header */}
         <div className="flex flex-col space-y-1 text-center sm:text-left">
           <h2 id="radix-:r63:" className="text-lg font-medium text-foreground hstack items-center gap-3">
             <div className="shrink-0 border border-gray-alpha-200 h-9 w-9 flex items-center justify-center rounded-lg shadow-xs">
 
-              <Lock className='h-5 w-5 text-gray-500'></Lock>
+              <Lock className='h-4 w-4 text-gray-500'></Lock>
             </div>
             Add webhook
           </h2>
@@ -150,14 +165,14 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
               href=""
               target="_blank"
               rel="noopener"
-              className="text-sm text-black font-normal underline"
+              className="text-sm text-black font-normal"
             >
               conversation_initiation_client_data
             </a>{' '}
             event.
           </p>
           {/* Method & URL */}
-          <div className="hstack gap-2 mt-4 mb-4">
+          <div className="hstack gap-2 mt-6 mb-4">
             <div className="w-24 shrink-0">
               <label className="text-sm text-foreground font-medium block mb-1">Method</label>
               <button
@@ -193,9 +208,9 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
           </div>
 
           {/* Headers Section */}
-          <div className="relative p-1.5 rounded-[20px] border border-gray-alpha-100 bg-[rgba(0,0,0,.02)]">
-            <div className="relative flex flex-wrap items-center gap-2 px-4 py-1 xs:flex-nowrap">
-                <p className="text-md text-foreground font-medium">Headers</p>
+          <div className="relative  rounded-[20px] border border-gray-alpha-100 bg-[rgba(0,0,0,.02)]">
+            <div className="relative flex flex-wrap items-center px-5 xs:flex-nowrap">
+                <p className="text-md text-foreground font-medium pt-4">Headers</p>
                 <div className="flex items-center justify-between">
                   <p className="text-sm text-gray-500 font-normal">
                     Define headers that will be sent with the request
@@ -203,7 +218,7 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
                   <button
                     type="button"
                     onClick={addHeaderField}
-                    className="ms-auto cursor-pointer inline-flex h-9 w-40 ml-4 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-[rgba(0,0,0,.02)] active:border-gray-alpha-300 active:bg-gray-100"
+                    className="ms-auto cursor-pointer inline-flex h-9 w-40 ml-4 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-[rgba(0,0,0,.02)] active:border-gray-alpha-300 active:bg-gray-100 self-start sm:self-auto "
                   >
                     Add header
                   </button>
@@ -289,7 +304,7 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
                         <button
                           type="button"
                           onClick={() => removeHeaderField(header.id)}
-                          className="ml-auto inline-flex h-9 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 text-sm font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-gray-alpha-50 active:border-gray-alpha-300 active:bg-gray-alpha-50"
+                          className="ml-auto cursor-pointer inline-flex h-9 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 text-sm font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-gray-alpha-50 active:border-gray-alpha-300 active:bg-gray-alpha-50"
                         >
                           Delete
                         </button>
@@ -304,7 +319,7 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
         </div>
 
         {/* Footer Actions */}
-        <div className="mt-auto flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2">
+        <div className="mt-10 flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2">
           <button
             type="button"
             className="inline-flex h-9 mb-8 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 text-sm font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-gray-alpha-50 active:border-gray-alpha-300 active:bg-gray-alpha-50"
