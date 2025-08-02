@@ -38,8 +38,8 @@ export default function Subheader() {
                                     Subscribe for more credits and full access to all features
                                 </p>
                                 {/* Wrap right-aligned content in a div */}
-                                <div className="flex items-center ml-auto gap-2">
-                                    <span className="text-sm text-foreground font-normal">
+                                <div className="flex items-center md:justify-center gap-2 ml-32 ">
+                                    <span className="text-sm text-foreground font-normal ">
                                         Billed monthly
                                     </span>
                                     <label htmlFor="billing-toggle" className="flex items-center cursor-pointer">
@@ -65,7 +65,7 @@ export default function Subheader() {
                                         2 months free
                                     </span>
                                     <span>
-                                        <div className="flex justify-end w-full space-x-2 mt-auto lg:hidden md:block ">
+                                        <div className="flex justify-end  space-x-2 mt-auto hidden md:block ">
                                             <button className="p-2 rounded-full bg-white border-2 border-gray-300 cursor-pointer hover:bg-gray-50 ">
                                                 <ArrowLeft  className="w-5.5 h-5.5 text-gray-600" />
                                             </button>
