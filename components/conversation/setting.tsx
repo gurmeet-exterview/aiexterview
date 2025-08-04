@@ -33,7 +33,7 @@ const SettingComponent = () => {
         <MainContent onAddWebhookClick={() => setIsSidebarOpen(true)} />
 
         {/* Right Sidebar (Conditional Rendering) */}
-        {isSidebarOpen && <Sidebar onClose={() => setIsSidebarOpen(false)} />}
+        <AddWebhook isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       </div>
     </div>
   );
@@ -87,21 +87,13 @@ const MainContent = ({ onAddWebhookClick }: MainContentProps) => {
   );
 };
 
-// --- Sidebar Component ---
-const Sidebar = ({ onClose }: SidebarProps) => {
-  return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/30">
-      {/* Sidebar panel */}
-      <div className="h-full w-full sm:w-[30%] bg-white border-l border-gray-200 p-4 shadow-lg">
-        <AddWebhook onClose={onClose} />
-      </div>
-    </div>
-  );
-};
+
 
 // --- AddWebhook Component (New/Modified) ---
 // This component now contains the actual content of the sidebar, including the close button.
-const AddWebhook = ({ onClose }: AddWebhookProps) => {
+
+const AddWebhook = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
+  if (!isOpen) return null;
   const [headers, setHeaders] = useState<HeaderField[]>([]);
 
   const addHeaderField = () => {
@@ -110,7 +102,7 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
 
   const updateHeaderField = (id: string, field: 'key' | 'value', value: string) => {
     setHeaders(headers.map(header =>
-      
+
       header.id === id ? { ...header, [field]: value } : header
     ));
   };
@@ -121,40 +113,33 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
 
   return (
     <div
-  role="dialog"
-  id="radix-:r62:"
-  aria-describedby="radix-:r64:"
-  aria-labelledby="radix-:r63:"
-  data-state="open"
-  className="fixed inset-y-0 right-0 z-50 h-full w-full max-w-[600px] sm:max-w-sm bg-white p-6 
-    overflow-y-auto custom-scrollbar-hidden transition ease-in-out
-    data-[state=open] 
-    :animate-in data-[state=open]:duration-400 
-    data-[state=closed]:animate-out data-[state=closed]:duration-300 
-    data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
->
-   <style>{`
-        .custom-scrollbar-hidden::-webkit-scrollbar {
-          display: none;
-        }
-        .custom-scrollbar-hidden {
-          -ms-overflow-style: none; /* IE and Edge */
-          scrollbar-width: none; /* Firefox */
-        }
-      `}</style>
-
-      <div className="stack h-full">
-        {/* Header */}
-        <div className="flex flex-col space-y-1 text-center sm:text-left">
-          <h2 id="radix-:r63:" className="text-lg font-medium text-foreground hstack items-center gap-3">
+      role="dialog"
+      aria-modal="true"
+      data-state={isOpen ? "open" : "closed"}
+      className="fixed inset-y-0 right-0 z-50 h-full w-full max-w-full sm:max-w-sm bg-white p-6 overflow-y-auto custom-scrollbar-hidden transition ease-in-out
+         data-[state=open]:animate-in data-[state=open]:duration-400
+         data-[state=closed]:animate-out data-[state=closed]:duration-300
+         data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
+    >
+      <style>{`
+           .custom-scrollbar-hidden::-webkit-scrollbar {
+             display: none;
+           }
+           .custom-scrollbar-hidden {
+             -ms-overflow-style: none; /* IE and Edge */
+             scrollbar-width: none; /* Firefox */
+           }
+         `}</style>
+      <div className="flex flex-col h-full">
+        {/* Dialog Header */}
+        <div className="flex flex-col space-y-2 text-center sm:text-left">
+          <h2 className="text-lg font-medium text-foreground flex items-center gap-3">
             <div className="shrink-0 border border-gray-alpha-200 h-9 w-9 flex items-center justify-center rounded-lg shadow-xs">
-
-              <Lock className='h-4 w-4 text-gray-500'></Lock>
+              <Lock className='h-4 w-4 text-gray-500' />
             </div>
-            Add webhook
+            Add Webhook
           </h2>
         </div>
-
         {/* Description */}
         <div className="stack gap-4 py-8">
           <p className="text-sm text-gray-400 font-normal">
@@ -206,29 +191,29 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
               />
             </div>
           </div>
-
           {/* Headers Section */}
           <div className="relative  rounded-[20px] border border-gray-alpha-100 bg-[rgba(0,0,0,.02)]">
             <div className="relative flex flex-wrap items-center px-5 xs:flex-nowrap">
-                <p className="text-md text-foreground font-medium pt-4">Headers</p>
-                <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-500 font-normal">
-                    Define headers that will be sent with the request
-                  </p>
-                  <button
-                    type="button"
-                    onClick={addHeaderField}
-                    className="ms-auto cursor-pointer inline-flex h-9 w-40 ml-4 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-[rgba(0,0,0,.02)] active:border-gray-alpha-300 active:bg-gray-100 self-start sm:self-auto "
-                  >
-                    Add header
-                  </button>
-                </div>
+              <p className="text-md text-foreground font-medium pt-4">Headers</p>
+              <div className="flex items-center justify-between gap-2">
+  <p className="text-sm text-gray-500 font-normal">
+    Define headers that will be sent with the request
+  </p>
+  <button
+    type="button"
+    onClick={addHeaderField}
+    className="cursor-pointer inline-flex h-9 w-40 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 text-sm text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-[rgba(0,0,0,.02)] active:border-gray-alpha-300 active:bg-gray-100"
+  >
+    Add header
+  </button>
+</div>
+
             </div>
             <div className="stack gap-2">
               <div className="stack gap-2 p-4">
                 {/* Dynamic header fields */}
                 {headers.map((header, index) => (
-                  <div className="relative bg-white p-6 flex flex-col rounded-[12px] bg-background border border-gray-alpha-200 shadow-xs">
+                  <div className="relative bg-white p-6 flex flex-col rounded-[12px] border border-gray-alpha-200 shadow-xs">
                     <div className="stack gap-4">
 
                       {/* Type and Name Inputs */}
@@ -322,13 +307,13 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
         <div className="mt-10 flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2">
           <button
             type="button"
-            className="inline-flex h-9 mb-8 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 text-sm font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-gray-alpha-50 active:border-gray-alpha-300 active:bg-gray-alpha-50"
+            className="inline-flex cursor-pointer h-9 mb-8 items-center justify-center rounded-[10px] border border-gray-alpha-200 bg-background px-3 text-sm font-medium text-foreground transition-colors duration-75 hover:border-gray-alpha-300 hover:bg-gray-alpha-50 active:border-gray-alpha-300 active:bg-gray-alpha-50"
           >
             Cancel
           </button>
           <button
             type="button"
-            className="inline-flex h-9  items-center justify-center rounded-xl bg-black text-white px-3 text-sm font-medium transition-colors duration-75 hover:bg-gray-alpha-800 active:bg-gray-alpha-700"
+            className="inline-flex h-9 cursor-pointer   items-center justify-center rounded-xl bg-black text-white px-3 text-sm font-medium transition-colors duration-75 hover:bg-gray-alpha-800 active:bg-gray-alpha-700"
           >
             Add webhook
           </button>
@@ -345,6 +330,8 @@ const AddWebhook = ({ onClose }: AddWebhookProps) => {
         <span className="sr-only">Close</span>
       </button>
     </div>
+
+
 
   );
 };

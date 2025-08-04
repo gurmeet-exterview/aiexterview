@@ -15,7 +15,7 @@ const Postcall = () => {
         <div className="relative flex gap-2 px-4 py-4 flex-wrap lg:flex-nowrap items-start lg:items-center">
           <div className="grow">
             <p className="text-md text-foreground font-medium">Post-Call Webhook</p>
-            <div className="flex items-center justify-between gap-4">
+            {/* <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-gray-500 font-normal">
                 Select the webhook that will be called when a conversation ends. Webhooks can be managed in the{' '}
                 <span className="text-sm text-black font-normal">
@@ -25,14 +25,37 @@ const Postcall = () => {
                 </span>{' '}
                 page.
               </p>
-              <button
-                type="button"
-                onClick={handleOpenModal}
-                className="inline-flex items-center justify-center w-80 text-sm font-medium border border-gray-alpha-200 hover:bg-[rgba(0,0,0,.02)] active:bg-gray-100 text-foreground h-9 px-3 rounded-[10px] bg-white self-start sm:self-auto md:w-45"
-              >
-                Create Webhook
-              </button>
-            </div>
+              <div className="sm:shrink-0">
+                <button
+                  type="button"
+                  onClick={handleOpenModal}
+                  className="inline-flex items-center justify-center text-sm font-medium border border-gray-alpha-200 hover:bg-[rgba(0,0,0,.02)] active:bg-gray-100 text-foreground h-9 px-3 rounded-[10px] bg-white w-full sm:w-auto"
+                >
+                  Create Webhook
+                </button>
+              </div>
+            </div> */}
+<div className="flex items-center justify-between gap-4">
+                <p className="text-sm text-gray-500 font-normal">
+                  Select the webhook that will be called when a conversation ends. Webhooks can be managed in the{' '}
+                <span className="text-sm text-black font-normal">
+                  <a href="/app/settings/webhooks" target="_blank" rel="noopener noreferrer">
+                    settings
+                  </a>
+                </span>{' '}
+                page.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleOpenModal}
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  data-state="closed"
+                  className="relative inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors duration-75 focus-ring border border-gray-alpha-200 hover:bg-[rgba(0,0,0,.02)] active:bg-gray-100 text-foreground shadow-none disabled:bg-background disabled:text-gray-300 h-9 px-3 rounded-[10px] bg-white cursor-pointer self-start sm:self-auto"
+                >
+                  Create Webhook
+                </button>
+              </div>
           </div>
         </div>
       </div>
@@ -119,7 +142,7 @@ const Postcall = () => {
             className="absolute top-5 right-5 opacity-70 hover:opacity-100 focus:outline-none"
             aria-label="Close"
           >
-            <X className="h-4 w-4 text-gray-500" />
+            <X className="h-4 w-4 cursor-pointer text-gray-500" />
           </button>
         </DialogContent>
       </Dialog>

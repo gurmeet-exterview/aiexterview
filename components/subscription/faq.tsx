@@ -49,6 +49,7 @@ const Faq = React.forwardRef<HTMLDivElement, {}>(({}, ref) => {
               <div className="flex items-center -space-x-2 mr-2">
                 <img
                   src="/app_assets/image_assets/_next/image?url=%2Fapp_assets%2F_next%2Fstatic%2Fmedia%2Fel-orb.13ecf279.png&w=48&q=75"
+             
                   alt="Ask El"
                   className="w-5 h-5 rounded-full bg-gray-100"
                 />
