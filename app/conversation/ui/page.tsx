@@ -7,6 +7,7 @@ import ConversationDashboard from "@/components/ui/conversational-header";
 
 export default function DashboardLayout() {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] =useState(false);
 
   // Sidebar width for desktop
   const sidebarWidth = isCollapsed ? 64 : 256; // in px
@@ -17,6 +18,8 @@ export default function DashboardLayout() {
     <div className="flex flex-col md:flex-row min-h-screen">
       {/* Sidebar */}
       <Sidebar
+       isMobileOpen={isMobileOpen}
+        setIsMobileOpen={setIsMobileOpen}
         isCollapsed={isCollapsed}
         setIsCollapsed={setIsCollapsed}
         className={`

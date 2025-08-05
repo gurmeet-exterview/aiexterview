@@ -1,33 +1,324 @@
+// "use client";
+
+// import React, { useState, useEffect } from "react";
+// import { usePathname } from "next/navigation";
+// import Link from "next/link";
+// import { LayoutGrid, Settings, Zap, Bell, User, BellIcon } from "lucide-react";
+// import { cn } from "@/lib/utils";
+// import { Button } from "@/components/ui/button"; // Assuming you have a Button component
+
+
+// // Interface for a single navigation item
+// interface NavItemType {
+//   icon: React.ElementType;
+//   label: string;
+//   href: string;
+//   isUpgrade?: boolean; // Flag to indicate if it's the "Upgrade" button
+// }
+
+// // Interface for props of the main Sidebar component
+// interface SidebarProps {
+//   isCollapsed: boolean;
+//   setIsCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
+//   className:string;
+  
+// }
+
+// // ==============================
+// // CUSTOM ICONS
+// // ==============================
+
+// // Earth icon for "Conversational AI"
+// const Earth = (props: any) => (
+//   <div className={cn("flex items-center justify-center text-black", props.className)}>
+//     <svg
+//       width="1.25rem"
+//       height="1.25rem"
+//       viewBox="0 0 20 20"
+//       fill="none"
+//       xmlns="http://www.w3.org/2000/svg"
+//       color="currentColor"
+//     >
+//       <circle cx="10" cy="10" r="7.3" stroke="currentColor" strokeWidth="1.5" />
+//       <path d="M4.375 15C11.1458 15 10 8.5 17 9" stroke="currentColor" strokeWidth="1.5" />
+//       <path d="M14 16C9.5 16.5 8.5 11 2.56 11" stroke="currentColor" strokeWidth="1.5" />
+//     </svg>
+//   </div>
+// );
+
+// // Toggle icon for expanding/collapsing the sidebar
+// const CustomToggleIcon = ({ className }: { className?: string }) => (
+//   <svg
+//     width="20px"
+//     height="20px"
+//     viewBox="0 0 20 20"
+//     fill="none"
+//     xmlns="http://www.w3.org/2000/svg"
+//     color="currentColor"
+//     className={className}
+//   >
+//     <rect
+//       x="7"
+//       y="6.5"
+//       width="7"
+//       height="1.5"
+//       rx="0.75"
+//       transform="rotate(90 7 6.5)"
+//       fill="currentColor"
+//     />
+//     <rect
+//       x="3"
+//       y="4"
+//       width="14"
+//       height="12"
+//       rx="2.8"
+//       stroke="currentColor"
+//       strokeWidth="1.5"
+//     />
+//   </svg>
+// );
+
+
+// // ==============================
+// // NAVIGATION DATA
+// // ==============================
+
+// // All navigation items are now in a single array for consistency.
+// const navItems: NavItemType[] = [
+//   { icon: LayoutGrid, label: "Voices", href: "/voices/ui" },
+//   { icon: Earth, label: "Conversational AI", href: "/conversation/ui" },
+//   { icon: Settings, label: "Conversational AI Settings", href: "/conversation/setting" },
+//   { icon: Zap, label: "Subscription", href: "/subscription/ui", isUpgrade: true },
+// ];
+
+
+// // ==============================
+// // HELPER COMPONENTS
+// // ==============================
+
+// // Reusable component for a single navigation item
+// const NavItem: React.FC<{ item: NavItemType; isCollapsed: boolean; isActive: boolean }> = ({
+//   item,
+//   isCollapsed,
+//   isActive,
+// }) => {
+//   const linkClasses = cn(
+//     "flex items-center rounded-lg text-sm font-semibold transition-all duration-200",
+//     "text-gray-800 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700",
+//     isCollapsed ? "justify-center w-12 h-12" : "px-4 py-2"
+//   );
+
+//   const upgradeButtonClasses = cn(
+//     "flex items-center w-full rounded-lg border text-sm font-medium transition-colors",
+//     "hover:bg-gray-100 text-gray-800 border-gray-300 bg-white dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-700",
+//     isCollapsed ? "justify-center h-10 w-10" : "px-4 py-2"
+//   );
+
+//   const activeClasses = isActive
+//     ? "bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white"
+//     : "";
+
+//   const isUpgradeButton = item.isUpgrade;
+
+//   return (
+//     <li className={cn(isUpgradeButton && "mt-4", isCollapsed && isUpgradeButton && "flex justify-center")}>
+//       <Link
+//         href={item.href}
+//         className={cn(isUpgradeButton ? upgradeButtonClasses : linkClasses, activeClasses)}
+//       >
+//         <item.icon className={cn("h-5 w-5", !isCollapsed && "mr-2")} />
+//         {!isCollapsed && <span>{item.label}</span>}
+//       </Link>
+//     </li>
+//   );
+// };
+
+
+// // ==============================
+// // MAIN COMPONENT
+// // ==============================
+
+// const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed,className }) => {
+//   const pathname = usePathname();
+//   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+//   // Determine the current page title for the mobile header
+//   const currentPage = navItems.find((item) => item.href === pathname);
+//   const currentTitle = currentPage ? currentPage.label : "IIElevenLabs";
+
+//   // Prevent body scroll when mobile sidebar is open
+//   useEffect(() => {
+//     document.body.style.overflow = isMobileOpen ? "hidden" : "";
+//     return () => {
+//       document.body.style.overflow = "";
+//     };
+//   }, [isMobileOpen]);
+
+//   const toggleSidebar = () => {
+//     setIsCollapsed((prev) => !prev);
+//   };
+
+//   return (
+//     <>
+//       {/* Mobile Top Bar */}
+//       <div className="md:hidden flex items-center justify-between p-3 border-b bg-white dark:bg-gray-900 z-40">
+//         <div className="flex items-center ">
+//           <button
+//             onClick={() => setIsMobileOpen(true)}
+//             className="p-2 text-gray-800 dark:text-gray-200 cursor-pointer hover:bg-gray-100 rounded-xl"
+//             aria-label="Open Sidebar"
+//           >
+//             <CustomToggleIcon className="h-5 w-5 " />
+
+//           </button>
+//           {/* Display the current page name */}
+//           <span className="text-xl font-bold ml-4 text-gray-800 dark:text-white">{currentTitle}</span>
+//         </div>
+//         <div className=" flex gap-4.5">
+//             <div className=" w-8 h-8 " >
+//               <Button variant="ghost" size="sm" className="border border-gray-400 text-sm rounded-xl cursor-pointer hover:bg-gray-50">
+//             <BellIcon className=" w-6 h-6 text-black dark:text-gray-200 " />
+//           </Button>
+//             </div>
+
+//            <Button variant="ghost" size="sm" className="p-0">
+//                     <User className="w-6 h-6 text-gray-800 dark:text-gray-200" />
+//           </Button>
+//         </div>
+//       </div>
+
+
+      
+
+//       {/* Sidebar Overlay on Mobile */}
+// <div
+//   className={cn(
+//     "fixed inset-0 z-50 flex md:hidden transition-transform duration-200 ease-in-out",
+//     isMobileOpen ? "translate-x-0" : "-translate-x-full"
+//   )}
+// >
+//   {/* Backdrop - now fully transparent */}
+//   <div
+//     className={cn(
+//       "fixed inset-0 bg-transparent pointer-events-none"
+//     )}
+//     aria-hidden="true"
+//   />
+
+//   {/* Sidebar */}
+//   <aside
+//     className={cn(
+//       "relative z-50 h-full bg-white dark:bg-gray-900 p-4 w-64 flex flex-col border-r dark:border-gray-800 transition-transform duration-200 ease-in-out",
+//       isMobileOpen ? "translate-x-0" : "-translate-x-full"
+//     )}
+//   >
+//     {/* Header */}
+//     <div className="flex items-center justify-between mb-6">
+//       <span className="text-xl font-bold text-gray-800 dark:text-white">IIElevenLabs</span>
+//       <button onClick={() => setIsMobileOpen(false)} aria-label="Close Sidebar">
+//         <CustomToggleIcon className="rotate-180 text-gray-800 dark:text-gray-200 h-6 w-6" />
+//       </button>
+//     </div>
+
+//     {/* Navigation */}
+//     <nav className="flex flex-col space-y-2 flex-grow">
+//       <ul className="list-none p-0 m-0 flex flex-col space-y-2">
+//         {navItems.map((item) => (
+//           <NavItem
+//             key={item.href}
+//             item={item}
+//             isCollapsed={false}
+//             isActive={pathname === item.href}
+//           />
+//         ))}
+//       </ul>
+//     </nav>
+//   </aside>
+// </div>
+
+//       {/* Sidebar for Desktop */}
+//       <aside
+//         className={cn(
+//           "hidden md:flex fixed top-0 left-0 h-screen p-3 flex-col bg-white dark:bg-gray-900 border-r dark:border-gray-800 z-40 transition-x  ease-in-out",
+//           isCollapsed ? "w-16" : "w-64"
+//         )}
+//       >
+//         {/* Brand Area */}
+//         <div className="flex items-center mb-6 relative">
+//           {isCollapsed ? (
+//             <div className="relative group w-full flex items-center justify-center">
+//               <span className="text-lg font-bold text-gray-800 dark:text-white group-hover:opacity-0 transition-opacity">
+//                 II
+//               </span>
+//               <div
+//                 className="absolute opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+//                 onClick={toggleSidebar}
+//                 role="button"
+//                 aria-label="Expand Sidebar"
+//               >
+//                 <CustomToggleIcon className="text-gray-800 dark:text-gray-200 h-5 w-5" />
+//               </div>
+//             </div>
+//           ) : (
+//             <>
+//               <span className="text-xl font-bold text-gray-800 dark:text-white flex-grow">IIElevenLabs</span>
+//               <div
+//                 className="cursor-pointer"
+//                 onClick={toggleSidebar}
+//                 role="button"
+//                 aria-label="Collapse Sidebar"
+//               >
+//                 <CustomToggleIcon className="h-6 w-6 text-gray-800 dark:text-gray-200 rotate-180" />
+//               </div>
+//             </>
+//           )}
+//         </div>
+
+//         {/* Desktop Navigation */}
+//         <nav className="flex flex-col space-y-2 flex-grow">
+//           <ul className={cn("list-none p-0 m-0 flex flex-col", isCollapsed ? "items-center space-y-2" : "space-y-2")}>
+//             {navItems.map((item) => (
+//               <NavItem
+//                 key={item.href}
+//                 item={item}
+//                 isCollapsed={isCollapsed}
+//                 isActive={pathname === item.href}
+//               />
+//             ))}
+//           </ul>
+//         </nav>
+//       </aside>
+//     </>
+//   );
+// };
+
+// export default Sidebar;
+
+// new  code
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutGrid, Settings, Zap, Bell, User, BellIcon } from "lucide-react";
+import { LayoutGrid, Settings, Zap, BellIcon, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button"; // Assuming you have a Button component
+import { Button } from "@/components/ui/button";
 
-
-// Interface for a single navigation item
 interface NavItemType {
   icon: React.ElementType;
   label: string;
   href: string;
-  isUpgrade?: boolean; // Flag to indicate if it's the "Upgrade" button
+  isUpgrade?: boolean;
 }
 
-// Interface for props of the main Sidebar component
 interface SidebarProps {
   isCollapsed: boolean;
   setIsCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  className:string;
+  isMobileOpen: boolean;
+  setIsMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  className?: string;
 }
 
-// ==============================
-// CUSTOM ICONS
-// ==============================
-
-// Earth icon for "Conversational AI"
 const Earth = (props: any) => (
   <div className={cn("flex items-center justify-center text-black", props.className)}>
     <svg
@@ -45,7 +336,6 @@ const Earth = (props: any) => (
   </div>
 );
 
-// Toggle icon for expanding/collapsing the sidebar
 const CustomToggleIcon = ({ className }: { className?: string }) => (
   <svg
     width="20px"
@@ -77,12 +367,6 @@ const CustomToggleIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-
-// ==============================
-// NAVIGATION DATA
-// ==============================
-
-// All navigation items are now in a single array for consistency.
 const navItems: NavItemType[] = [
   { icon: LayoutGrid, label: "Voices", href: "/voices/ui" },
   { icon: Earth, label: "Conversational AI", href: "/conversation/ui" },
@@ -90,12 +374,6 @@ const navItems: NavItemType[] = [
   { icon: Zap, label: "Subscription", href: "/subscription/ui", isUpgrade: true },
 ];
 
-
-// ==============================
-// HELPER COMPONENTS
-// ==============================
-
-// Reusable component for a single navigation item
 const NavItem: React.FC<{ item: NavItemType; isCollapsed: boolean; isActive: boolean }> = ({
   item,
   isCollapsed,
@@ -117,13 +395,11 @@ const NavItem: React.FC<{ item: NavItemType; isCollapsed: boolean; isActive: boo
     ? "bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white"
     : "";
 
-  const isUpgradeButton = item.isUpgrade;
-
   return (
-    <li className={cn(isUpgradeButton && "mt-4", isCollapsed && isUpgradeButton && "flex justify-center")}>
+    <li className={cn(item.isUpgrade && "mt-4", isCollapsed && item.isUpgrade && "flex justify-center")}>
       <Link
         href={item.href}
-        className={cn(isUpgradeButton ? upgradeButtonClasses : linkClasses, activeClasses)}
+        className={cn(item.isUpgrade ? upgradeButtonClasses : linkClasses, activeClasses)}
       >
         <item.icon className={cn("h-5 w-5", !isCollapsed && "mr-2")} />
         {!isCollapsed && <span>{item.label}</span>}
@@ -132,20 +408,17 @@ const NavItem: React.FC<{ item: NavItemType; isCollapsed: boolean; isActive: boo
   );
 };
 
-
-// ==============================
-// MAIN COMPONENT
-// ==============================
-
-const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed,className }) => {
+const Sidebar: React.FC<SidebarProps> = ({
+  isCollapsed,
+  setIsCollapsed,
+  isMobileOpen,
+  setIsMobileOpen,
+}) => {
   const pathname = usePathname();
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  // Determine the current page title for the mobile header
   const currentPage = navItems.find((item) => item.href === pathname);
   const currentTitle = currentPage ? currentPage.label : "IIElevenLabs";
 
-  // Prevent body scroll when mobile sidebar is open
   useEffect(() => {
     document.body.style.overflow = isMobileOpen ? "hidden" : "";
     return () => {
@@ -153,103 +426,87 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed,className
     };
   }, [isMobileOpen]);
 
-  const toggleSidebar = () => {
-    setIsCollapsed((prev) => !prev);
-  };
+  const toggleSidebar = () => setIsCollapsed((prev) => !prev);
 
   return (
     <>
       {/* Mobile Top Bar */}
-      <div className="md:hidden flex items-center justify-between p-3 border-b bg-white dark:bg-gray-900 z-40">
-        <div className="flex items-center ">
+      <div className="md:hidden fixed top-0 left-0 right-0 flex items-center justify-between p-3 border-b bg-white dark:bg-gray-900 z-50 ">
+        <div className="flex items-center">
           <button
             onClick={() => setIsMobileOpen(true)}
-            className="p-2 text-gray-800 dark:text-gray-200 cursor-pointer hover:bg-gray-100 rounded-xl"
+            className="p-2 text-gray-800 dark:text-gray-200 hover:bg-gray-100 rounded-xl cursor-pointer"
             aria-label="Open Sidebar"
           >
-            <CustomToggleIcon className="h-5 w-5 " />
-
+            <CustomToggleIcon className="h-5 w-5" />
           </button>
-          {/* Display the current page name */}
-          <span className="text-xl font-bold ml-4 text-gray-800 dark:text-white">{currentTitle}</span>
+          <span className="text-xl font-bold ml-4 text-gray-800 dark:text-white">
+            {currentTitle}
+          </span>
         </div>
-        <div className=" flex gap-4.5">
-            <div className=" w-8 h-8 " >
-              <Button variant="ghost" size="sm" className="border border-gray-400 text-sm rounded-xl cursor-pointer hover:bg-gray-50">
-            <BellIcon className=" w-6 h-6 text-black dark:text-gray-200 " />
+        <div className="flex gap-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="border border-gray-400 text-sm rounded-xl hover:bg-gray-50"
+          >
+            <BellIcon className="w-6 h-6 text-black dark:text-gray-200" />
           </Button>
-            </div>
-
-           <Button variant="ghost" size="sm" className="p-0">
-                    <User className="w-6 h-6 text-gray-800 dark:text-gray-200" />
+          <Button variant="ghost" size="sm" className="p-0">
+            <User className="w-6 h-6 text-gray-800 dark:text-gray-200" />
           </Button>
         </div>
       </div>
 
+      {/* Mobile Sidebar Overlay with transition */}
+      <div
+        className={cn(
+          "md:hidden fixed inset-0 z-9999 flex transition-all duration-75 ease-in-out ",
+          isMobileOpen ? "translate-x-0" : "-translate-x-full"
+        )}
+      >
+        <div
+          className="absolute inset-0 bg-white opacity-5  "
+          onClick={() => setIsMobileOpen(false)}
+        />
+        <aside className="relative z-50 h-full bg-white dark:bg-gray-900 p-4 w-64 flex flex-col border-r dark:border-gray-800">
+          <div className="flex items-center justify-between mb-6">
+            <span className="text-xl font-bold text-gray-800 dark:text-white">IIElevenLabs</span>
+            <button onClick={() => setIsMobileOpen(false)} aria-label="Close Sidebar ">
+              <CustomToggleIcon className="rotate-180 text-gray-800 dark:text-gray-200 hover:bg-gray-100 rounded-xl p-2 h-9 w-9 cursor-pointer" />
+            </button>
+          </div>
+          <nav className="flex flex-col space-y-2 flex-grow">
+            <ul className="list-none p-0 m-0 flex flex-col space-y-2">
+              {navItems.map((item) => (
+                <NavItem
+                  key={item.href}
+                  item={item}
+                  isCollapsed={false}
+                  isActive={pathname === item.href}
+                />
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      </div>
 
-      
-
-      {/* Sidebar Overlay on Mobile */}
-      {isMobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/30"
-            onClick={() => setIsMobileOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Sidebar */}
-          <aside
-            className={cn(
-              "relative z-50 h-full bg-white dark:bg-gray-900 p-4 w-64 flex flex-col border-r dark:border-gray-800",
-              "transition-transform transform-none"
-            )}
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-xl font-bold text-gray-800 dark:text-white">IIElevenLabs</span>
-              <button onClick={() => setIsMobileOpen(false)} aria-label="Close Sidebar">
-                <CustomToggleIcon className="rotate-180 text-gray-800 dark:text-gray-200 h-6 w-6" />
-              </button>
-            </div>
-
-            {/* Navigation */}
-            <nav className="flex flex-col space-y-2 flex-grow">
-              <ul className="list-none p-0 m-0 flex flex-col space-y-2">
-                {navItems.map((item) => (
-                  <NavItem
-                    key={item.href}
-                    item={item}
-                    isCollapsed={false}
-                    isActive={pathname === item.href}
-                  />
-                ))}
-              </ul>
-            </nav>
-          </aside>
-        </div>
-      )}
-
-      {/* Sidebar for Desktop */}
+      {/* Desktop Sidebar with transition */}
       <aside
         className={cn(
           "hidden md:flex fixed top-0 left-0 h-screen p-3 flex-col bg-white dark:bg-gray-900 border-r dark:border-gray-800 z-40 transition-all duration-300 ease-in-out",
           isCollapsed ? "w-16" : "w-64"
         )}
       >
-        {/* Brand Area */}
         <div className="flex items-center mb-6 relative">
           {isCollapsed ? (
-            <div className="relative group w-full flex items-center justify-center">
+            <div className="group w-full flex items-center justify-center">
               <span className="text-lg font-bold text-gray-800 dark:text-white group-hover:opacity-0 transition-opacity">
                 II
               </span>
               <div
                 className="absolute opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                 onClick={toggleSidebar}
-                role="button"
-                aria-label="Expand Sidebar"
               >
                 <CustomToggleIcon className="text-gray-800 dark:text-gray-200 h-5 w-5" />
               </div>
@@ -257,21 +514,23 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed,className
           ) : (
             <>
               <span className="text-xl font-bold text-gray-800 dark:text-white flex-grow">IIElevenLabs</span>
-              <div
+              <button
                 className="cursor-pointer"
                 onClick={toggleSidebar}
-                role="button"
                 aria-label="Collapse Sidebar"
               >
                 <CustomToggleIcon className="h-6 w-6 text-gray-800 dark:text-gray-200 rotate-180" />
-              </div>
+              </button>
             </>
           )}
         </div>
-
-        {/* Desktop Navigation */}
         <nav className="flex flex-col space-y-2 flex-grow">
-          <ul className={cn("list-none p-0 m-0 flex flex-col", isCollapsed ? "items-center space-y-2" : "space-y-2")}>
+          <ul
+            className={cn(
+              "list-none p-0 m-0 flex flex-col",
+              isCollapsed ? "items-center space-y-2" : "space-y-2"
+            )}
+          >
             {navItems.map((item) => (
               <NavItem
                 key={item.href}

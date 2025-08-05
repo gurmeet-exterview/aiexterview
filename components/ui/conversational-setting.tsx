@@ -6,9 +6,14 @@ import { CircleCheckBig, Info } from 'lucide-react';
 import React, { useState } from 'react';
 
 
+interface ConversationSettingProps {
+  isCollapsedSidebar?: boolean;
+  sidebarWidth: string;
+  alertHeight: string;
+}
 
 // Main App Component
-const Setting = () => { // Renamed 'setting' to 'Setting' for conventional React component naming
+const ConversationSetting = ({}:ConversationSettingProps) => { // Renamed 'setting' to 'Setting' for conventional React component naming
   const [isSidebarOpen, setIsSidebarOpen] = useState(false); // State for sidebar visibility
 
   return (
@@ -49,4 +54,4 @@ const NotificationBar = () => {
 };
 
 
-export default Setting;
+export default ConversationSetting;

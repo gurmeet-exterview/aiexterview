@@ -37,8 +37,10 @@ const OrbIcon = () => (
         alt="orb icon"
     />
 );
-
-const VoiceManagement = () => {
+ interface VoiceManagementProps {
+    isMobileOpen:boolean;
+ }
+const VoiceManagement: React.FC<VoiceManagementProps> = ({isMobileOpen}) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
@@ -163,16 +165,24 @@ const VoiceManagement = () => {
                 </div>
             </main>
 
-            {/* --- Mobile fixed bottom button --- */}
-            <div className="md:hidden fixed bottom-5 left-0 right-0 flex justify-center px-4 z-50">
-                <Button
-                    onClick={() => setIsModalOpen(true)}
-                    className="w-full cursor-pointer text-xs py-2 px-3 bg-gradient-to-r from-blue-600 to-gray-900 text-white rounded-xl hover:from-blue-500 hover:to-gray-800 flex items-center gap-2 shadow-md"
-                >
-                    <OrbIcon />
-                    Create or Clone a Voice
-                </Button>
-            </div>
+            {/* Mobile fixed bottom button */}
+            {!isMobileOpen && (
+                <div className="md:hidden fixed bottom-5 left-0 right-0 flex justify-center px-4 z-50 ">
+                    <Button
+                        onClick={() => setIsModalOpen(true)}
+                        className="text-xs cursor-pointer py-2 px-3 bg-gradient-to-r from-blue-600 to-gray-900 text-white rounded-xl hover:from-blue-500 hover:to-gray-800 flex items-center gap-2 shadow-md"
+                    >
+                        <img
+                            className="w-4 h-4"
+                            src="https://elevenlabs.io/app_assets/image_assets/_next/image?url=%2Fapp_assets%2F_next%2Fstatic%2Fmedia%2Forb.61b0f196.png&w=32&q=75"
+                            alt="icon"
+                        />
+                        Create or Clone a Voice
+                    </Button>
+                </div>
+            )}
+
+
 
             {/* --- Modal Dialog --- */}
             <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -197,8 +207,8 @@ const VoiceManagement = () => {
                             </div>
                             <DialogTitle className="text-lg font-bold text-gray-900">Add a new voice</DialogTitle>
                         </div>
-                        <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
-                            <X className="w-4 h-4 text-gray-500 cursor-pointer" />
+                        <Button className="cursor-pointer" variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
+                            <X className="w-4 h-4 text-gray-500" />
                         </Button>
                     </DialogHeader>
 
