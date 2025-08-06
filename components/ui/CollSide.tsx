@@ -369,7 +369,7 @@ const CustomToggleIcon = ({ className }: { className?: string }) => (
 
 const navItems: NavItemType[] = [
   { icon: LayoutGrid, label: "Voices", href: "/voices/ui" },
-  { icon: Earth, label: "Conversational AI", href: "/conversation/ui" },
+  { icon: Earth, label: "Conversational AI", href: "/" },
   { icon: Settings, label: "Conversational AI Settings", href: "/conversation/setting" },
   { icon: Zap, label: "Subscription", href: "/subscription/ui", isUpgrade: true },
 ];
